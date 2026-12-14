@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QPoint Cabo Ledo — Reservas</title>
-<meta name="claude:search" content="App de reservas para um eco resort de praia em Angola: escolher datas, hóspedes, quarto ou tenda e experiências, ver o menu do restaurante e encomendar pratos com antecedência, e enviar o pedido por WhatsApp. Fotos reais do resort, tons de oceano e coral. Parecida com uma app de hotel ou de booking com menu de restaurante.">
+<meta name="claude:search" content="App de reservas de um eco resort de praia em Angola: calendário de disponibilidade, reserva de quarto ou tenda, mesa e pratos do restaurante, check-in online, avaliações, meteorologia e três idiomas. Fotos reais, tons de oceano e coral. Parecida com uma app de hotel ou de booking.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#083a43"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0a1c20);--card:light-dark(#ffffff,#10292e);--soft:light-dark(#eef4f1,#14343a);--ink:light-dark(#10282d,#eaf2ef);--mute:light-dark(#4d6468,#a4bcbc);--sea:light-dark(#0b4f5a,#5cc2c4);--seaD:#083a43;--sun:#e8602f;--line:light-dark(#dde6e2,#21454b);--logo:light-dark(none,invert(1))}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0a1c20);--card:light-dark(#ffffff,#10292e);--soft:light-dark(#eef4f1,#14343a);--ink:light-dark(#10282d,#eaf2ef);--mute:light-dark(#4d6468,#a4bcbc);--sea:light-dark(#0b4f5a,#5cc2c4);--seaD:#083a43;--sun:#e8602f;--ok:light-dark(#2f7a3f,#7fd08f);--line:light-dark(#dde6e2,#21454b);--logo:light-dark(none,invert(1))}
 :root[data-theme=light]{color-scheme:light;--logo:none}:root[data-theme=dark]{color-scheme:dark;--logo:invert(1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -21,7 +21,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 .num{font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:var(--sun);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s ease-out,filter .15s}
-.btn:active{transform:scale(.98)}.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.5;cursor:default}
 .btn.ghost{background:transparent;color:var(--sea);border:1.5px solid var(--line)}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .view{display:none}.view.on{display:block;animation:in .35s ease-out}
@@ -33,14 +33,21 @@ img{display:block;max-width:100%}
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:62px}
 .brand img{height:40px;width:auto;filter:var(--logo)}
+.tright{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 9px;font-size:13px;font-weight:700;color:var(--mute);min-height:36px}
+.lang button[aria-pressed=true]{background:var(--sea);color:var(--bg)}
 .wa{display:inline-flex;align-items:center;gap:6px;color:var(--sea);font-weight:600;text-decoration:none;font-size:15px}
-@media(max-width:400px){.wa span{display:none}}
+@media(max-width:560px){.wa span{display:none}}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inicio" data-go="inicio"><img src="img/logo.webp" alt="QPoint Eco Resort · Cabo Ledo" width="75" height="40"></a>
-  <a class="wa" href="https://wa.me/244942585080" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.8 19.6z"/><path d="M9 9.5c.3 2.2 2.3 4.3 4.6 4.8l1.2-1.2 2 1-.4 1.6c-3.9.4-8-3.6-7.6-7.6L10.4 7.6l1 2z"/></svg><span class="num">942 585 080</span></a>
+  <div class="tright">
+    <div class="lang" id="lang"><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
+    <a class="wa" href="https://wa.me/244942585080" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.8 19.6z"/><path d="M9 9.5c.3 2.2 2.3 4.3 4.6 4.8l1.2-1.2 2 1-.4 1.6c-3.9.4-8-3.6-7.6-7.6L10.4 7.6l1 2z"/></svg><span class="num">942 585 080</span></a>
+  </div>
 </div></header>
 
 <!-- INÍCIO -->
@@ -70,48 +77,67 @@ img{display:block;max-width:100%}
 .mosaic img{width:100%;height:100%;object-fit:cover}
 .mosaic img:first-child{grid-row:span 2}
 @media(max-width:600px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px 130px 130px}.mosaic img:first-child{grid-column:span 2;grid-row:auto}}
+.wx{background:var(--seaD);color:#e6f1ef;border-radius:20px;padding:18px;display:grid;gap:16px}
+.wxnow{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.wxnow .t{font:600 46px/1 Fraunces,serif;color:#fff}
+.wxnow .k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1;min-width:260px}
+.wxnow .k div{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}
+.wxnow .k b{display:block;color:#fff;font-size:18px}.wxnow .k small{font-size:13px;color:#b9d3d0}
+@media(max-width:600px){.wxnow .k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wxd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+.wxd div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 2px}
+.wxd b{display:block;color:#fff;font-size:15px}
+.wxd svg{width:26px;height:26px;margin:4px auto;stroke:#ffd9a0;fill:none;stroke-width:1.8;stroke-linecap:round}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rev p{margin:8px 0 0}.rev small{color:var(--mute)}
+.stars{color:var(--sun);letter-spacing:2px;font-size:18px}
+.empty{color:var(--mute);background:var(--soft);border-radius:16px;padding:18px}
 </style>
 <div class="hero">
   <img src="img/hero.webp" alt="Pôr-do-sol sobre a baía de Cabo Ledo" width="1200" height="900" fetchpriority="high">
   <div class="cap"><div class="wrap">
-    <h1>O mar de Cabo Ledo à sua porta</h1>
-    <p>Tranquilidade, privacidade e exclusividade, a uma curta viagem de Luanda.</p>
+    <h1 data-t="h1">O mar de Cabo Ledo à sua porta</h1>
+    <p data-t="h1s">Tranquilidade, privacidade e exclusividade, a uma curta viagem de Luanda.</p>
   </div></div>
 </div>
-
 <div class="wrap book">
   <form class="bk" id="quick">
-    <div class="f"><label for="qi">Entrada</label><input type="date" id="qi" required></div>
-    <div class="f"><label for="qo">Saída</label><input type="date" id="qo" required></div>
-    <div class="f"><label for="qg">Hóspedes</label><select id="qg"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-    <button class="btn" type="submit"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Escolher estadia</button>
+    <div class="f"><label for="qi" data-t="in">Entrada</label><input type="date" id="qi" required></div>
+    <div class="f"><label for="qo" data-t="out">Saída</label><input type="date" id="qo" required></div>
+    <div class="f"><label for="qg" data-t="guests">Hóspedes</label><select id="qg"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    <button class="btn" type="submit"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-t="seeAvail">Ver disponibilidade</span></button>
   </form>
   <div class="quick">
-    <a href="#restaurante" data-go="restaurante"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4"/></svg>Reservar mesa e pratos</a>
-    <a href="#estadia" data-go="estadia"><svg class="ic" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>Ver quartos e tendas</a>
-    <a href="https://wa.me/244942585080?text=Ol%C3%A1%20QPoint!%20Queria%20or%C3%A7amento%20para%20um%20evento." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>Eventos e festas</a>
+    <a href="#restaurante" data-go="restaurante"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4"/></svg><span data-t="q1">Reservar mesa e pratos</span></a>
+    <a href="#estadia" data-go="estadia"><svg class="ic" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg><span data-t="q2">Ver quartos e tendas</span></a>
+    <a href="https://wa.me/244942585080?text=Ol%C3%A1%20QPoint!%20Queria%20or%C3%A7amento%20para%20um%20evento." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg><span data-t="q3">Eventos e festas</span></a>
   </div>
 </div>
-
 <div class="wrap sec">
-  <h2>Onde vai dormir</h2>
-  <p class="sub">Quatro tipos de quarto e campismo ecológico com pequeno-almoço.</p>
+  <h2 data-t="wxT">Tempo em Cabo Ledo</h2>
+  <p class="sub" data-t="wxS">Previsão para os próximos 7 dias, atualizada a cada meia hora.</p>
+  <div class="wx" id="wx"><p style="margin:0" data-t="loading">A carregar…</p></div>
+</div>
+<div class="wrap sec">
+  <h2 data-t="sleepT">Onde vai dormir</h2>
+  <p class="sub" data-t="sleepS">Quatro tipos de quarto e campismo ecológico com pequeno-almoço.</p>
   <div class="rail" id="homeRooms"></div>
 </div>
 <div class="wrap sec">
-  <h2>Momentos para juntar</h2>
-  <p class="sub">Peça junto com a reserva e tratamos de tudo.</p>
+  <h2 data-t="expT">Momentos para juntar</h2>
+  <p class="sub" data-t="expS">Peça junto com a reserva e tratamos de tudo.</p>
   <div class="rail" id="homeExp"></div>
 </div>
 <div class="wrap sec">
-  <h2>Entre as acácias e o mar</h2>
-  <p class="sub">Bungalows, deck e praia a poucos passos.</p>
+  <h2 data-t="revT">O que dizem os hóspedes</h2>
+  <p class="sub" data-t="revS">Avaliações de quem já ficou connosco.</p>
+  <div class="rail" id="revs"></div>
+</div>
+<div class="wrap sec">
+  <h2 data-t="galT">Entre as acácias e o mar</h2>
+  <p class="sub" data-t="galS">Bungalows, deck e praia a poucos passos.</p>
   <div class="mosaic">
-    <img src="img/praia.webp" alt="Guarda-sóis na praia" loading="lazy">
-    <img src="img/bung.webp" alt="Bungalows do resort" loading="lazy">
-    <img src="img/deck.webp" alt="Deck do resort" loading="lazy">
-    <img src="img/lounge.webp" alt="Lounge com vista para o mar" loading="lazy">
-    <img src="img/pano.webp" alt="Varanda de pedra" loading="lazy">
+    <img src="img/praia.webp" alt="" loading="lazy"><img src="img/bung.webp" alt="" loading="lazy"><img src="img/deck.webp" alt="" loading="lazy"><img src="img/lounge.webp" alt="" loading="lazy"><img src="img/pano.webp" alt="" loading="lazy">
   </div>
 </div>
 </section>
@@ -135,7 +161,7 @@ img{display:block;max-width:100%}
 .rc .btn{min-height:46px;padding:0 16px;font-size:15px}
 </style>
 <div class="wrap">
-  <div class="ph"><h2>Estadia</h2><p>Preços sob consulta — confirmamos pelo WhatsApp.</p></div>
+  <div class="ph"><h2 data-t="stayT">Estadia</h2><p data-t="stayS">Veja a disponibilidade no calendário e reserve. O resort confirma o preço.</p></div>
   <div class="grid" id="roomGrid"></div>
 </div>
 </section>
@@ -162,19 +188,19 @@ img{display:block;max-width:100%}
 .cart.on{display:flex}.cart div{flex:1;font-weight:600}.cart small{display:block;font-weight:500;opacity:.75}
 .cart .btn{min-height:46px}
 </style>
-<div class="rhero"><img src="img/rest.webp" alt="Praia junto ao restaurante" loading="lazy"><div class="wrap"><h2>Restaurante</h2><p>Peixe e marisco do mar de Cabo Ledo · 8h – 00h</p></div></div>
+<div class="rhero"><img src="img/rest.webp" alt="" loading="lazy"><div class="wrap"><h2 data-t="restT">Restaurante</h2><p data-t="restS">Peixe e marisco do mar de Cabo Ledo · 8h – 00h</p></div></div>
 <div class="wrap" style="max-width:760px;padding-bottom:90px">
   <div class="star">
-    <div><h3>Lagosta à Queiroz</h3><p>A especialidade da casa. Encomende já e fica guardada para si.</p></div>
+    <div><h3>Lagosta à Queiroz</h3><p data-t="lobS">A especialidade da casa. Encomende já e fica guardada para si.</p></div>
     <div class="cnt" data-dish="lagosta"></div>
   </div>
   <div id="menu"></div>
-  <p class="note">Também há saladas do mar, carnes e massas, vegetariano, pizzas, sobremesas, vinhos, sangrias e cocktails no menu da casa. Preços sob consulta, conforme mercado e época.</p>
+  <p class="note" data-t="menuNote">Também há saladas do mar, carnes e massas, vegetariano, pizzas, sobremesas, vinhos, sangrias e cocktails no menu da casa. Preços sob consulta, conforme mercado e época.</p>
 </div>
-<div class="cart" id="cart"><div><span id="cartN"></span><small>encomenda antecipada</small></div><button class="btn" type="button" id="cartGo">Reservar mesa</button></div>
+<div class="cart" id="cart"><div><span id="cartN"></span><small data-t="preorder">encomenda antecipada</small></div><button class="btn" type="button" id="cartGo" data-t="bookTable">Reservar mesa</button></div>
 </section>
 
-<!-- RESERVAR (estadia) e MESA -->
+<!-- RESERVAR -->
 <section class="view" id="v-reservar">
 <style>
 .steps{display:flex;gap:6px;margin:20px 0 18px}
@@ -203,23 +229,44 @@ img{display:block;max-width:100%}
 .done{text-align:center;padding:30px 14px}
 .done h3{font-size:28px;margin:12px 0 6px}
 .code{font:700 22px/1 Figtree;letter-spacing:.08em;color:var(--sea);background:var(--soft);display:inline-block;padding:10px 16px;border-radius:12px;margin:12px 0}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calh b{font-size:18px;text-transform:capitalize}
+.calh button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;color:var(--sea)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .dw{font-size:12px;color:var(--mute);font-weight:700;padding:4px 0}
+.cal button{aspect-ratio:1;border:0;border-radius:10px;background:var(--soft);font-weight:600;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.cal button small{font-size:10px;font-weight:600;color:var(--ok)}
+.cal button:disabled{background:transparent;color:var(--mute);text-decoration:line-through;opacity:.55;cursor:default}
+.cal button.full{background:transparent;color:#c2410c;opacity:.8}
+.cal button.sel{background:var(--sun);color:#fff}.cal button.sel small{color:#fff}
+.cal button.mid{background:color-mix(in srgb,var(--sun) 22%,var(--bg))}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
 </style>
 <div class="wrap" style="max-width:760px">
-  <div class="ph"><h2 id="stepTitle">Datas e hóspedes</h2></div>
+  <div class="ph"><h2 id="stepTitle"></h2></div>
   <div class="steps" id="steps"></div>
   <div id="stepBody"></div>
   <p class="warn" id="warn"></p>
   <div class="nav" id="stepNav">
-    <button class="btn ghost" id="back" type="button">Voltar</button>
-    <button class="btn" id="next" type="button">Continuar</button>
+    <button class="btn ghost" id="back" type="button" data-t="back">Voltar</button>
+    <button class="btn" id="next" type="button"></button>
   </div>
 </div>
 </section>
 
 <!-- AS MINHAS RESERVAS -->
 <section class="view" id="v-pedidos">
+<style>
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
+.b-pendente{background:#fff1d6;color:#8a5a00}.b-confirmada{background:#dff3e3;color:#21642f}.b-cancelada{background:#fde2dc;color:#9b2c14}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts .btn{min-height:46px;font-size:15px;padding:0 16px}
+.rate{display:flex;gap:6px}.rate button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;color:var(--mute)}
+.rate button.on{color:#fff;background:var(--sun);border-color:var(--sun)}
+.demo{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
 <div class="wrap" style="max-width:760px">
-  <div class="ph"><h2>As minhas reservas</h2><p>Pedidos enviados a partir deste telemóvel.</p></div>
+  <div class="ph"><h2 data-t="myT">As minhas reservas</h2><p data-t="myS">Acompanhe o estado, pague o sinal, faça o check-in e avalie a estadia.</p></div>
   <div id="myList"></div>
 </div>
 </section>
@@ -237,24 +284,79 @@ footer .logo{height:46px;width:auto;filter:invert(1);margin-bottom:8px}
 .tab button.main .ic{background:var(--sun);color:#fff;border-radius:12px;padding:6px;width:36px;height:36px;margin-top:-4px}
 </style>
 <footer><div class="wrap cols">
-  <div><img class="logo" src="img/logo.webp" alt="QPoint" width="86" height="46"><p>Praia de Cabo Ledo, Icolo e Bengo, Angola</p><p>Todos os dias, 08:00 – 00:00</p></div>
-  <div><h3>Reservas</h3><p>Telefone e WhatsApp: <span class="num">+244 942 585 080</span></p><p><a href="https://wa.me/244942585080" target="_blank" rel="noopener">Abrir WhatsApp</a></p></div>
-  <div><h3>Siga-nos</h3><p><a href="https://www.instagram.com/qpoint_caboledo" target="_blank" rel="noopener">@qpoint_caboledo</a></p><p><a href="https://qpointcaboledo.com/" target="_blank" rel="noopener">qpointcaboledo.com</a></p></div>
+  <div><img class="logo" src="img/logo.webp" alt="QPoint" width="86" height="46"><p>Praia de Cabo Ledo, Icolo e Bengo, Angola</p><p data-t="hours">Todos os dias, 08:00 – 00:00</p></div>
+  <div><h3 data-t="resT">Reservas</h3><p>WhatsApp: <span class="num">+244 942 585 080</span></p><p><a href="https://wa.me/244942585080" target="_blank" rel="noopener" data-t="openWa">Abrir WhatsApp</a></p></div>
+  <div><h3 data-t="follow">Siga-nos</h3><p><a href="https://www.instagram.com/qpoint_caboledo" target="_blank" rel="noopener">@qpoint_caboledo</a></p><p><a href="https://qpointcaboledo.com/" target="_blank" rel="noopener">qpointcaboledo.com</a></p></div>
 </div></footer>
 
 <nav class="tab" id="tab">
-  <button data-go="inicio" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
-  <button data-go="estadia"><svg class="ic" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>Estadia</button>
-  <button data-go="reservar" class="main"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Reservar</button>
-  <button data-go="restaurante"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4"/></svg>Restaurante</button>
-  <button data-go="pedidos"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M9 12l2 2 4-4"/></svg>Reservas</button>
+  <button data-go="inicio" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tHome">Início</span></button>
+  <button data-go="estadia"><svg class="ic" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg><span data-t="tStay">Estadia</span></button>
+  <button data-go="reservar" class="main"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span data-t="tBook">Reservar</span></button>
+  <button data-go="restaurante"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4"/></svg><span data-t="tRest">Restaurante</span></button>
+  <button data-go="pedidos"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M9 12l2 2 4-4"/></svg><span data-t="tMine">Reservas</span></button>
 </nav>
 
 <script>
 {
 const WA='244942585080';
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- idiomas ---------- */
+const D={
+pt:{h1:'O mar de Cabo Ledo à sua porta',h1s:'Tranquilidade, privacidade e exclusividade, a uma curta viagem de Luanda.',in:'Entrada',out:'Saída',guests:'Hóspedes',seeAvail:'Ver disponibilidade',q1:'Reservar mesa e pratos',q2:'Ver quartos e tendas',q3:'Eventos e festas',wxT:'Tempo em Cabo Ledo',wxS:'Previsão para os próximos 7 dias, atualizada a cada meia hora.',loading:'A carregar…',sleepT:'Onde vai dormir',sleepS:'Quatro tipos de quarto e campismo ecológico com pequeno-almoço.',expT:'Momentos para juntar',expS:'Peça junto com a reserva e tratamos de tudo.',revT:'O que dizem os hóspedes',revS:'Avaliações de quem já ficou connosco.',noRev:'As avaliações aparecem aqui depois das primeiras estadias.',galT:'Entre as acácias e o mar',galS:'Bungalows, deck e praia a poucos passos.',stayT:'Estadia',stayS:'Veja a disponibilidade no calendário e reserve. O resort confirma o preço.',restT:'Restaurante',restS:'Peixe e marisco do mar de Cabo Ledo · 8h – 00h',lobS:'A especialidade da casa. Encomende já e fica guardada para si.',menuNote:'Também há saladas do mar, carnes e massas, vegetariano, pizzas, sobremesas, vinhos, sangrias e cocktails no menu da casa. Preços sob consulta, conforme mercado e época.',preorder:'encomenda antecipada',bookTable:'Reservar mesa',back:'Voltar',next:'Continuar',send:'Enviar reserva',myT:'As minhas reservas',myS:'Acompanhe o estado, pague o sinal, faça o check-in e avalie a estadia.',hours:'Todos os dias, 08:00 – 00:00',resT:'Reservas',openWa:'Abrir WhatsApp',follow:'Siga-nos',tHome:'Início',tStay:'Estadia',tBook:'Reservar',tRest:'Restaurante',tMine:'Reservas',
+price:'Preço',onReq:'sob consulta',perReq:'Por pedido',book:'Reservar',add:'Juntar',added:'Junto',
+sRoom:'Quarto e hóspedes',sDates:'Escolha as datas',sExtras:'Experiências e pratos',sData:'Os seus dados',sTable:'Mesa e pratos',done:'Reserva enviada',
+units:'Quartos / tendas',fits:'Cabem {n} pessoas',needMore:'Para {n} pessoas precisa de mais unidades',pickType:'Escolha primeiro o tipo',
+calHint:'Toque no dia de entrada e depois no de saída.',free:'livres',full:'Esgotado',past:'Indisponível',nights:'{n} noite(s)',offline:'Calendário indicativo: confirme a disponibilidade pelo WhatsApp.',
+day:'Dia',hour:'Hora',people:'Pessoas',where:'Onde prefere ficar',dishes:'Pratos encomendados',noDish:'Ainda sem pratos.',chooseDish:'Escolher pratos do menu',changeDish:'Mudar pratos',waiting:'Pratos à espera',waitingS:'Encomende a Lagosta à Queiroz ou outros pratos para o dia da chegada.',seeMenu:'Ver menu',
+summary:'Resumo',dates:'Datas',room:'Alojamento',exps:'Experiências',none:'Nenhuma',name:'Nome',phone:'Telefone',special:'Pedidos especiais',specialPh:'Aniversário, hora de chegada, alergias...',
+eDates:'Escolha a data de entrada e a de saída.',eRoom:'Escolha um alojamento para continuar.',eData:'Indique o seu nome e um telefone com 9 dígitos.',eFull:'Já não há disponibilidade num dos dias. Escolha outras datas.',eDay:'Escolha o dia da refeição.',
+doneS:'O resort vai confirmar a disponibilidade e o preço. Acompanhe tudo em «Reservas».',alsoWa:'Avisar também pelo WhatsApp',seeMine:'Ver as minhas reservas',again:'Fazer outra reserva',sentWa:'Abra o WhatsApp para enviar o pedido. A equipa confirma a disponibilidade e o preço.',openSend:'Abrir WhatsApp e enviar',
+noMine:'Ainda sem reservas',noMineS:'Reserve uma estadia ou uma mesa; o pedido fica guardado aqui.',doBook:'Fazer reserva',pendente:'À espera de confirmação',confirmada:'Confirmada',cancelada:'Cancelada',
+total:'Valor total',deposit:'Sinal (30%)',paid:'Sinal pago',pay:'Pagar sinal',payDemo:'Pagamento de demonstração: nenhum valor é cobrado.',payNow:'Pagar com Multicaixa Express',
+checkin:'Check-in online',checkinDone:'Check-in feito',doc:'N.º do documento (BI ou passaporte)',nat:'Nacionalidade',arr:'Hora de chegada prevista',plate:'Matrícula do carro',obs:'Observações',saveCk:'Enviar check-in',
+rateT:'Avaliar a estadia',rateS:'Como correu? A sua opinião ajuda outros hóspedes.',rateTx:'Conte-nos em poucas palavras',sendRate:'Enviar avaliação',rated:'Obrigado pela avaliação!',
+mesaFor:'Mesa para {n}',stayFor:'{u} × {r} · {n} hóspede(s)',zones:['Frente-mar','Esplanada','Deck','Balcão do bar'],
+now:'Agora',sea:'Mar',waves:'Ondas',wind:'Vento',sunset:'Pôr-do-sol',noWx:'Não foi possível obter a previsão agora.',err:'Não foi possível enviar. Tente de novo ou use o WhatsApp.'},
+en:{h1:'The Cabo Ledo sea at your door',h1s:'Peace, privacy and exclusivity, a short trip from Luanda.',in:'Check-in',out:'Check-out',guests:'Guests',seeAvail:'Check availability',q1:'Book a table and dishes',q2:'See rooms and tents',q3:'Events and parties',wxT:'Weather in Cabo Ledo',wxS:'7-day forecast, updated every half hour.',loading:'Loading…',sleepT:'Where you will sleep',sleepS:'Four room types and eco camping with breakfast.',expT:'Add a moment',expS:'Ask with your booking and we handle the rest.',revT:'What guests say',revS:'Reviews from people who stayed with us.',noRev:'Reviews will appear here after the first stays.',galT:'Between acacias and the sea',galS:'Bungalows, deck and the beach a few steps away.',stayT:'Stay',stayS:'Check availability on the calendar and book. The resort confirms the price.',restT:'Restaurant',restS:'Fish and seafood from the Cabo Ledo sea · 8am – midnight',lobS:'The house speciality. Order now and it will be kept for you.',menuNote:'The house menu also has seafood salads, meat and pasta, vegetarian, pizzas, desserts, wines, sangrias and cocktails. Prices on request, depending on market and season.',preorder:'pre-order',bookTable:'Book a table',back:'Back',next:'Continue',send:'Send booking',myT:'My bookings',myS:'Track the status, pay the deposit, check in and review your stay.',hours:'Every day, 8am – midnight',resT:'Bookings',openWa:'Open WhatsApp',follow:'Follow us',tHome:'Home',tStay:'Stay',tBook:'Book',tRest:'Restaurant',tMine:'Bookings',
+price:'Price',onReq:'on request',perReq:'On request',book:'Book',add:'Add',added:'Added',
+sRoom:'Room and guests',sDates:'Choose your dates',sExtras:'Experiences and dishes',sData:'Your details',sTable:'Table and dishes',done:'Booking sent',
+units:'Rooms / tents',fits:'Fits {n} people',needMore:'For {n} people you need more units',pickType:'Choose the type first',
+calHint:'Tap the check-in day, then the check-out day.',free:'free',full:'Full',past:'Unavailable',nights:'{n} night(s)',offline:'Indicative calendar: confirm availability on WhatsApp.',
+day:'Day',hour:'Time',people:'People',where:'Where would you like to sit',dishes:'Pre-ordered dishes',noDish:'No dishes yet.',chooseDish:'Choose dishes from the menu',changeDish:'Change dishes',waiting:'Dishes waiting for you',waitingS:'Order the Lobster à Queiroz or other dishes for your arrival day.',seeMenu:'See menu',
+summary:'Summary',dates:'Dates',room:'Accommodation',exps:'Experiences',none:'None',name:'Name',phone:'Phone',special:'Special requests',specialPh:'Birthday, arrival time, allergies...',
+eDates:'Choose the check-in and check-out dates.',eRoom:'Choose an accommodation to continue.',eData:'Enter your name and a phone number with 9 digits.',eFull:'One of the days is no longer available. Choose other dates.',eDay:'Choose the day of the meal.',
+doneS:'The resort will confirm availability and price. Follow everything under «Bookings».',alsoWa:'Also notify on WhatsApp',seeMine:'See my bookings',again:'Make another booking',sentWa:'Open WhatsApp to send the request. The team confirms availability and price.',openSend:'Open WhatsApp and send',
+noMine:'No bookings yet',noMineS:'Book a stay or a table; the request is kept here.',doBook:'Make a booking',pendente:'Awaiting confirmation',confirmada:'Confirmed',cancelada:'Cancelled',
+total:'Total',deposit:'Deposit (30%)',paid:'Deposit paid',pay:'Pay deposit',payDemo:'Demo payment: nothing is charged.',payNow:'Pay with Multicaixa Express',
+checkin:'Online check-in',checkinDone:'Checked in',doc:'ID or passport number',nat:'Nationality',arr:'Expected arrival time',plate:'Car plate',obs:'Notes',saveCk:'Send check-in',
+rateT:'Review your stay',rateS:'How was it? Your opinion helps other guests.',rateTx:'Tell us in a few words',sendRate:'Send review',rated:'Thank you for your review!',
+mesaFor:'Table for {n}',stayFor:'{u} × {r} · {n} guest(s)',zones:['Beachfront','Terrace','Deck','Bar counter'],
+now:'Now',sea:'Sea',waves:'Waves',wind:'Wind',sunset:'Sunset',noWx:'Could not get the forecast right now.',err:'Could not send. Try again or use WhatsApp.'},
+fr:{h1:'La mer de Cabo Ledo à votre porte',h1s:'Tranquillité, intimité et exclusivité, à quelques heures de Luanda.',in:'Arrivée',out:'Départ',guests:'Personnes',seeAvail:'Voir les disponibilités',q1:'Réserver table et plats',q2:'Voir chambres et tentes',q3:'Événements et fêtes',wxT:'Météo à Cabo Ledo',wxS:'Prévisions sur 7 jours, mises à jour toutes les demi-heures.',loading:'Chargement…',sleepT:'Où dormir',sleepS:'Quatre types de chambre et camping écologique avec petit-déjeuner.',expT:'Moments à ajouter',expS:'Demandez-les avec la réservation, on s’occupe du reste.',revT:'Ce que disent nos clients',revS:'Avis de ceux qui ont séjourné chez nous.',noRev:'Les avis apparaîtront ici après les premiers séjours.',galT:'Entre acacias et mer',galS:'Bungalows, terrasse et plage à deux pas.',stayT:'Séjour',stayS:'Consultez le calendrier et réservez. Le resort confirme le prix.',restT:'Restaurant',restS:'Poissons et fruits de mer de Cabo Ledo · 8h – minuit',lobS:'La spécialité de la maison. Commandez-la maintenant, elle vous sera réservée.',menuNote:'Le menu propose aussi salades de la mer, viandes et pâtes, végétarien, pizzas, desserts, vins, sangrias et cocktails. Prix sur demande, selon le marché et la saison.',preorder:'commande anticipée',bookTable:'Réserver une table',back:'Retour',next:'Continuer',send:'Envoyer la réservation',myT:'Mes réservations',myS:'Suivez le statut, payez l’acompte, faites le check-in et notez le séjour.',hours:'Tous les jours, 8h – minuit',resT:'Réservations',openWa:'Ouvrir WhatsApp',follow:'Suivez-nous',tHome:'Accueil',tStay:'Séjour',tBook:'Réserver',tRest:'Restaurant',tMine:'Réservations',
+price:'Prix',onReq:'sur demande',perReq:'Sur demande',book:'Réserver',add:'Ajouter',added:'Ajouté',
+sRoom:'Chambre et personnes',sDates:'Choisissez les dates',sExtras:'Expériences et plats',sData:'Vos coordonnées',sTable:'Table et plats',done:'Réservation envoyée',
+units:'Chambres / tentes',fits:'{n} personnes',needMore:'Pour {n} personnes, il faut plus d’unités',pickType:'Choisissez d’abord le type',
+calHint:'Touchez le jour d’arrivée, puis celui du départ.',free:'libres',full:'Complet',past:'Indisponible',nights:'{n} nuit(s)',offline:'Calendrier indicatif : confirmez sur WhatsApp.',
+day:'Jour',hour:'Heure',people:'Personnes',where:'Où souhaitez-vous être',dishes:'Plats commandés',noDish:'Pas encore de plats.',chooseDish:'Choisir des plats',changeDish:'Changer les plats',waiting:'Plats qui vous attendent',waitingS:'Commandez la Langouste à Queiroz ou d’autres plats pour votre arrivée.',seeMenu:'Voir le menu',
+summary:'Résumé',dates:'Dates',room:'Hébergement',exps:'Expériences',none:'Aucune',name:'Nom',phone:'Téléphone',special:'Demandes spéciales',specialPh:'Anniversaire, heure d’arrivée, allergies...',
+eDates:'Choisissez les dates d’arrivée et de départ.',eRoom:'Choisissez un hébergement pour continuer.',eData:'Indiquez votre nom et un téléphone à 9 chiffres.',eFull:'Un des jours n’est plus disponible. Choisissez d’autres dates.',eDay:'Choisissez le jour du repas.',
+doneS:'Le resort va confirmer la disponibilité et le prix. Suivez tout dans «Réservations».',alsoWa:'Prévenir aussi par WhatsApp',seeMine:'Voir mes réservations',again:'Nouvelle réservation',sentWa:'Ouvrez WhatsApp pour envoyer la demande. L’équipe confirme la disponibilité et le prix.',openSend:'Ouvrir WhatsApp et envoyer',
+noMine:'Pas encore de réservations',noMineS:'Réservez un séjour ou une table ; la demande est gardée ici.',doBook:'Réserver',pendente:'En attente de confirmation',confirmada:'Confirmée',cancelada:'Annulée',
+total:'Total',deposit:'Acompte (30%)',paid:'Acompte payé',pay:'Payer l’acompte',payDemo:'Paiement de démonstration : rien n’est débité.',payNow:'Payer avec Multicaixa Express',
+checkin:'Check-in en ligne',checkinDone:'Check-in fait',doc:'N° de pièce d’identité ou passeport',nat:'Nationalité',arr:'Heure d’arrivée prévue',plate:'Immatriculation',obs:'Remarques',saveCk:'Envoyer le check-in',
+rateT:'Noter le séjour',rateS:'Comment c’était ? Votre avis aide d’autres clients.',rateTx:'Dites-le en quelques mots',sendRate:'Envoyer l’avis',rated:'Merci pour votre avis !',
+mesaFor:'Table pour {n}',stayFor:'{u} × {r} · {n} personne(s)',zones:['Bord de mer','Terrasse','Deck','Comptoir du bar'],
+now:'Maintenant',sea:'Mer',waves:'Vagues',wind:'Vent',sunset:'Coucher du soleil',noWx:'Prévisions indisponibles pour le moment.',err:'Envoi impossible. Réessayez ou utilisez WhatsApp.'}};
+let L=LS.get('qp-lang',null)||((navigator.language||'pt').slice(0,2));if(!D[L])L='pt';
+const t=(k,v)=>{let s=(D[L][k]??D.pt[k]??k);if(v)for(const[a,b]of Object.entries(v))s=String(s).replace('{'+a+'}',b);return s};
+const tx=o=>typeof o==='string'?o:(o[L]||o.pt);
+const LOC={pt:'pt-PT',en:'en-GB',fr:'fr-FR'};
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))}
+
 const I={
  users:'<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .6 3.3 2.5 3.5 5.4"/></svg>',
  wave:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 12c3-2 5-2 8 0s5 2 8 0 3-1 4-1M2 17c3-2 5-2 8 0s5 2 8 0 3-1 4-1"/></svg>',
@@ -262,42 +364,48 @@ const I={
  wa:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.8 19.6z"/></svg>'
 };
 const ROOMS=[
- {id:'std',img:'std',n:'Quarto Standard',cap:2,extra:false,d:'Simples e confortável, entre as acácias, a passos da praia.',t:['Até 2 pessoas']},
- {id:'vista',img:'vista',n:'Quarto Vista Mar',cap:2,extra:true,d:'Acorde a olhar o Atlântico.',t:['Até 2 + cama extra','Vista mar']},
- {id:'frente',img:'frente',n:'Quarto Frente Mar',cap:2,extra:true,d:'Da porta do quarto para a areia.',t:['Até 2 + cama extra','Frente mar']},
- {id:'pano',img:'pano',n:'Quarto Panorâmico',cap:2,extra:false,d:'Varanda de pedra sobre a baía de Cabo Ledo.',t:['Até 2 pessoas','Vista panorâmica']},
- {id:'tenda',img:'praia',n:'Tenda QPoint',cap:3,extra:false,d:'Campismo ecológico: tenda equipada, casas de banho e fogueira por perto.',t:['Até 3 pessoas','Pequeno-almoço incluído']}
+ {id:'std',img:'std',n:{pt:'Quarto Standard',en:'Standard Room',fr:'Chambre Standard'},cap:2,extra:false,d:{pt:'Simples e confortável, entre as acácias, a passos da praia.',en:'Simple and comfortable, among the acacias, steps from the beach.',fr:'Simple et confortable, parmi les acacias, à deux pas de la plage.'},t:[{pt:'Até 2 pessoas',en:'Up to 2 people',fr:'Jusqu’à 2 personnes'}]},
+ {id:'vista',img:'vista',n:{pt:'Quarto Vista Mar',en:'Sea View Room',fr:'Chambre Vue Mer'},cap:2,extra:true,d:{pt:'Acorde a olhar o Atlântico.',en:'Wake up looking at the Atlantic.',fr:'Réveillez-vous face à l’Atlantique.'},t:[{pt:'Até 2 + cama extra',en:'Up to 2 + extra bed',fr:'2 + lit d’appoint'},{pt:'Vista mar',en:'Sea view',fr:'Vue mer'}]},
+ {id:'frente',img:'frente',n:{pt:'Quarto Frente Mar',en:'Beachfront Room',fr:'Chambre Front de Mer'},cap:2,extra:true,d:{pt:'Da porta do quarto para a areia.',en:'From your door straight onto the sand.',fr:'De la porte de la chambre au sable.'},t:[{pt:'Até 2 + cama extra',en:'Up to 2 + extra bed',fr:'2 + lit d’appoint'},{pt:'Frente mar',en:'Beachfront',fr:'Front de mer'}]},
+ {id:'pano',img:'pano',n:{pt:'Quarto Panorâmico',en:'Panoramic Room',fr:'Chambre Panoramique'},cap:2,extra:false,d:{pt:'Varanda de pedra sobre a baía de Cabo Ledo.',en:'Stone balcony over Cabo Ledo bay.',fr:'Balcon en pierre sur la baie de Cabo Ledo.'},t:[{pt:'Até 2 pessoas',en:'Up to 2 people',fr:'Jusqu’à 2 personnes'},{pt:'Vista panorâmica',en:'Panoramic view',fr:'Vue panoramique'}]},
+ {id:'tenda',img:'praia',n:{pt:'Tenda QPoint',en:'QPoint Tent',fr:'Tente QPoint'},cap:3,extra:false,d:{pt:'Campismo ecológico: tenda equipada, casas de banho e fogueira por perto.',en:'Eco camping: equipped tent, bathrooms and a bonfire nearby.',fr:'Camping écologique : tente équipée, sanitaires et feu de camp.'},t:[{pt:'Até 3 pessoas',en:'Up to 3 people',fr:'Jusqu’à 3 personnes'},{pt:'Pequeno-almoço incluído',en:'Breakfast included',fr:'Petit-déjeuner inclus'}]}
 ];
 const EXPS=[
- {id:'mesa',img:'mesa',n:'Mesa na Areia',d:'Jantar privado montado na praia, à luz das velas.'},
- {id:'lounge',img:'lounge',n:'Lounge Pôr-do-sol',d:'Sofás sobre o mar e bebidas frescas ao fim da tarde.'},
- {id:'fogo',img:'fogo',n:'Fogueira Privada',d:'Fogueira VIP só para o seu grupo, à beira-mar.'},
- {id:'luau',img:'deck',n:'Luau e noite afro house',d:'Música, areia e lua. Datas a confirmar.'}
+ {id:'mesa',img:'mesa',n:{pt:'Mesa na Areia',en:'Table on the Sand',fr:'Table sur le sable'},d:{pt:'Jantar privado montado na praia, à luz das velas.',en:'Private candlelit dinner set up on the beach.',fr:'Dîner privé aux chandelles sur la plage.'}},
+ {id:'lounge',img:'lounge',n:{pt:'Lounge Pôr-do-sol',en:'Sunset Lounge',fr:'Lounge Coucher de soleil'},d:{pt:'Sofás sobre o mar e bebidas frescas ao fim da tarde.',en:'Sofas over the sea and cold drinks at dusk.',fr:'Canapés face à la mer et boissons fraîches en fin de journée.'}},
+ {id:'fogo',img:'fogo',n:{pt:'Fogueira Privada',en:'Private Bonfire',fr:'Feu de camp privé'},d:{pt:'Fogueira VIP só para o seu grupo, à beira-mar.',en:'VIP bonfire just for your group, by the sea.',fr:'Feu VIP rien que pour votre groupe, au bord de la mer.'}},
+ {id:'luau',img:'deck',n:{pt:'Luau e noite afro house',en:'Luau and afro house night',fr:'Luau et soirée afro house'},d:{pt:'Música, areia e lua. Datas a confirmar.',en:'Music, sand and moonlight. Dates to be confirmed.',fr:'Musique, sable et lune. Dates à confirmer.'}}
 ];
 const MENU=[
- {c:'Do mar',i:[{id:'cam-pic',n:'Camarão graúdo picante'},{id:'cam-alho',n:'Camarão graúdo ao alho'},{id:'choco',n:'Choco frito'}]},
- {c:'Petiscos e entradas',i:[{id:'sopa',n:'Sopa do dia'},{id:'moelas',n:'Moelas'},{id:'frango',n:'Frango à Passarinho'},{id:'chourico',n:'Chouriço assado'},{id:'picapau',n:'Pica-Pau'}]},
- {c:'Pequeno-almoço · 8h–10h',i:[{id:'tosta',n:'Tosta à Queiroz'},{id:'ovos',n:'Ovos variados'},{id:'sumos',n:'Sumos naturais',s:'Fruta da região'}]}
+ {c:{pt:'Do mar',en:'From the sea',fr:'De la mer'},i:[{id:'cam-pic',n:'Camarão graúdo picante'},{id:'cam-alho',n:'Camarão graúdo ao alho'},{id:'choco',n:'Choco frito'}]},
+ {c:{pt:'Petiscos e entradas',en:'Snacks and starters',fr:'Tapas et entrées'},i:[{id:'sopa',n:'Sopa do dia'},{id:'moelas',n:'Moelas'},{id:'frango',n:'Frango à Passarinho'},{id:'chourico',n:'Chouriço assado'},{id:'picapau',n:'Pica-Pau'}]},
+ {c:{pt:'Pequeno-almoço · 8h–10h',en:'Breakfast · 8–10am',fr:'Petit-déjeuner · 8h–10h'},i:[{id:'tosta',n:'Tosta à Queiroz'},{id:'ovos',n:'Ovos variados'},{id:'sumos',n:'Sumos naturais'}]}
 ];
 const DISH={lagosta:'Lagosta à Queiroz'};MENU.forEach(g=>g.i.forEach(d=>DISH[d.id]=d.n));
-const ZONES=['Frente-mar','Esplanada','Deck','Balcão do bar'];
+const roomN=id=>{const r=ROOMS.find(r=>r.id===id);return r?tx(r.n):'—'};
+const expN=id=>{const x=EXPS.find(x=>x.id===id);return x?tx(x.n):id};
 
-/* estado */
-let S={ci:'',co:'',g:2,room:'',rooms:1,extras:[],name:'',phone:'',note:''};
-let T={date:'',time:'20:00',p:2,zone:'Frente-mar'};
-let order={};
-let mode='stay',step=0;
+/* ---------- datas e API ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>iso(new Date());
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
-const nights=()=>S.ci&&S.co?Math.round((new Date(S.co+'T12:00')-new Date(S.ci+'T12:00'))/864e5):0;
-const fmt=s=>s?new Date(s+'T12:00').toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'}):'—';
-const store={get(){try{return JSON.parse(localStorage.getItem('qp-res')||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem('qp-res',JSON.stringify(v))}catch(e){}}};
+const nightsOf=(a,b)=>a&&b?Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5):0;
+const fmt=s=>s?new Date(s+'T12:00').toLocaleDateString(LOC[L],{weekday:'short',day:'numeric',month:'short'}):'—';
+const kz=n=>new Intl.NumberFormat('pt-PT').format(Math.round(n))+' Kz';
+async function api(path,opt){const r=await fetch('/api/'+path,opt?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(opt)}:undefined);const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'erro'),{status:r.status,body:j});return j}
+let ONLINE=null;
+
+/* ---------- estado ---------- */
+let S={ci:'',co:'',g:2,room:'',rooms:1,extras:[],name:'',phone:'',note:''};
+let T={date:'',time:'20:00',p:2,zone:0};
+let order={};
+let mode='stay',step=0,doneData=null;
+let calM=null,avail={};
 const orderList=()=>Object.entries(order).filter(([,q])=>q>0);
 const orderText=()=>orderList().map(([id,q])=>`${q} × ${DISH[id]}`).join(', ');
 
-/* navegação */
+/* ---------- navegação ---------- */
 function go(v){
  if(!document.getElementById('v-'+v)) v='inicio';
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
@@ -305,161 +413,225 @@ function go(v){
  if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);
  if(v==='reservar') renderStep();
  if(v==='pedidos') renderMine();
- cartBar();
- window.scrollTo(0,0);
+ cartBar();window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
+ const lb=e.target.closest('[data-l]');if(lb){L=lb.dataset.l;LS.set('qp-lang',L);renderAll();return}
  const g=e.target.closest('[data-go]');
- if(g){e.preventDefault();if(g.dataset.go==='reservar'&&g.closest('.tab')&&mode==='table'&&step>=4){mode='stay';step=0}go(g.dataset.go);return}
- const r=e.target.closest('[data-room]');if(r){mode='stay';S.room=r.dataset.room;step=S.ci?1:0;go('reservar');return}
- const x=e.target.closest('[data-exp]');if(x){if(!S.extras.includes(x.dataset.exp))S.extras.push(x.dataset.exp);x.textContent='Junto';x.disabled=true;return}
+ if(g){e.preventDefault();if(g.dataset.go==='reservar'&&g.closest('.tab')&&step>=99){mode='stay';step=0}go(g.dataset.go);return}
+ const r=e.target.closest('[data-room]');if(r){mode='stay';S.room=r.dataset.room;fitRooms();step=1;go('reservar');return}
+ const x=e.target.closest('[data-exp]');if(x){if(!S.extras.includes(x.dataset.exp))S.extras.push(x.dataset.exp);x.textContent=t('added');x.disabled=true;return}
  const q=e.target.closest('[data-q]');if(q){const id=q.dataset.q;order[id]=Math.max(0,Math.min(20,(order[id]||0)+ +q.dataset.d));paintCounts();cartBar()}
 });
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
-/* cartões */
-const pic=(f,alt)=>`<img src="img/${f}.webp" alt="${alt}" loading="lazy" width="560" height="420">`;
-const roomCard=r=>`<article class="rc">${pic(r.img,r.n)}<div class="b"><h3>${r.n}</h3><div class="meta">${r.t.map((t,i)=>`<span class="tag">${i?I.wave:I.users}${t}</span>`).join('')}</div><p>${r.d}</p><div class="foot"><span class="price">Preço<b>sob consulta</b></span><button class="btn" data-room="${r.id}">Reservar</button></div></div></article>`;
-const expCard=x=>`<article class="rc">${pic(x.img,x.n)}<div class="b"><h3>${x.n}</h3><p>${x.d}</p><div class="foot"><span class="price">Por pedido<b>sob consulta</b></span><button class="btn ghost" data-exp="${x.id}">Juntar</button></div></div></article>`;
-$('#homeRooms').innerHTML=ROOMS.map(roomCard).join('');
-$('#roomGrid').innerHTML=ROOMS.map(roomCard).join('');
-$('#homeExp').innerHTML=EXPS.map(expCard).join('');
-
-/* menu */
-const counter=id=>`<button type="button" data-q="${id}" data-d="-1" aria-label="Menos ${DISH[id]}">−</button><span class="num" data-n="${id}">0</span><button type="button" data-q="${id}" data-d="1" aria-label="Mais ${DISH[id]}">+</button>`;
-document.querySelector('[data-dish=lagosta]').innerHTML=counter('lagosta');
-$('#menu').innerHTML=MENU.map(g=>`<h3 class="mcat">${g.c}</h3>`+g.i.map(d=>`<div class="dish"><span><b>${d.n}</b><small>${d.s||'Preço sob consulta'}</small></span><div class="cnt">${counter(d.id)}</div></div>`).join('')).join('');
-function paintCounts(){document.querySelectorAll('[data-n]').forEach(s=>s.textContent=order[s.dataset.n]||0)}
-function cartBar(){
- const n=orderList().reduce((a,[,q])=>a+q,0);
- const on=n>0&&$('#v-restaurante').classList.contains('on');
- $('#cart').classList.toggle('on',on);
- $('#cartN').textContent=`${n} prato${n>1?'s':''}`;
+/* ---------- cartões ---------- */
+const pic=(f,alt)=>`<img src="img/${f}.webp" alt="${esc(alt)}" loading="lazy" width="560" height="420">`;
+const roomCard=r=>`<article class="rc">${pic(r.img,tx(r.n))}<div class="b"><h3>${tx(r.n)}</h3><div class="meta">${r.t.map((x,i)=>`<span class="tag">${i?I.wave:I.users}${tx(x)}</span>`).join('')}</div><p>${tx(r.d)}</p><div class="foot"><span class="price">${t('price')}<b>${t('onReq')}</b></span><button class="btn" data-room="${r.id}">${t('book')}</button></div></div></article>`;
+const expCard=x=>`<article class="rc">${pic(x.img,tx(x.n))}<div class="b"><h3>${tx(x.n)}</h3><p>${tx(x.d)}</p><div class="foot"><span class="price">${t('perReq')}<b>${t('onReq')}</b></span><button class="btn ghost" data-exp="${x.id}" ${S.extras.includes(x.id)?'disabled':''}>${S.extras.includes(x.id)?t('added'):t('add')}</button></div></div></article>`;
+const counter=id=>`<button type="button" data-q="${id}" data-d="-1" aria-label="−">−</button><span class="num" data-n="${id}">${order[id]||0}</span><button type="button" data-q="${id}" data-d="1" aria-label="+">+</button>`;
+function renderCards(){
+ $('#homeRooms').innerHTML=ROOMS.map(roomCard).join('');
+ $('#roomGrid').innerHTML=ROOMS.map(roomCard).join('');
+ $('#homeExp').innerHTML=EXPS.map(expCard).join('');
+ document.querySelector('[data-dish=lagosta]').innerHTML=counter('lagosta');
+ $('#menu').innerHTML=MENU.map(g=>`<h3 class="mcat">${tx(g.c)}</h3>`+g.i.map(d=>`<div class="dish"><span><b>${d.n}</b><small>${t('price')} ${t('onReq')}</small></span><div class="cnt">${counter(d.id)}</div></div>`).join('')).join('');
 }
+function paintCounts(){document.querySelectorAll('[data-n]').forEach(s=>s.textContent=order[s.dataset.n]||0)}
+function cartBar(){const n=orderList().reduce((a,[,q])=>a+q,0);$('#cart').classList.toggle('on',n>0&&$('#v-restaurante').classList.contains('on'));$('#cartN').textContent=`${n} × ${L==='en'?'dish':L==='fr'?'plat':'prato'}${n>1?'s':''}`}
 $('#cartGo').onclick=()=>{mode='table';step=0;go('reservar')};
 
-/* pesquisa rápida */
+/* ---------- meteorologia ---------- */
+const WI={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',part:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 2v1M3 8H2M4 4l.7.7M12 4l-.7.7"/><path d="M7 19h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 19z"/></svg>',cloud:'<svg viewBox="0 0 24 24"><path d="M6 19h11a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.7A3.7 3.7 0 0 0 6 19z"/></svg>',rain:'<svg viewBox="0 0 24 24"><path d="M6 15h11a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.7A3.7 3.7 0 0 0 6 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>',storm:'<svg viewBox="0 0 24 24"><path d="M6 14h11a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.7A3.7 3.7 0 0 0 6 14z"/><path d="m12 14-2 4h3l-2 4"/></svg>'};
+const wic=c=>c===0?WI.sun:c<=2?WI.part:c<=48?WI.cloud:c>=95?WI.storm:WI.rain;
+let WX=null;
+async function loadWx(){try{WX=await api('tempo');ONLINE=true}catch(e){WX=null;if(ONLINE===null)ONLINE=false}renderWx()}
+function renderWx(){
+ const el=$('#wx');const m=WX&&WX.meteo,s=WX&&WX.mar;
+ if(!m||!m.daily){el.innerHTML=`<p style="margin:0">${ONLINE===false?t('noWx'):t('loading')}</p>`;return}
+ const c=m.current,dd=m.daily;
+ const ss=dd.sunset&&dd.sunset[0]?dd.sunset[0].slice(11,16):'—';
+ el.innerHTML=`<div class="wxnow"><div><small>${t('now')}</small><div class="t num">${Math.round(c.temperature_2m)}°</div></div><div class="k">
+  <div><small>${t('sea')}</small><b class="num">${s&&s.current&&s.current.sea_surface_temperature!=null?Math.round(s.current.sea_surface_temperature)+'°':'—'}</b></div>
+  <div><small>${t('waves')}</small><b class="num">${s&&s.current&&s.current.wave_height!=null?s.current.wave_height.toFixed(1)+' m':'—'}</b></div>
+  <div><small>${t('wind')}</small><b class="num">${Math.round(c.wind_speed_10m)} km/h</b></div>
+  <div><small>${t('sunset')}</small><b class="num">${ss}</b></div></div></div>
+  <div class="wxd">${dd.time.map((d,i)=>`<div><span>${new Date(d+'T12:00').toLocaleDateString(LOC[L],{weekday:'short'})}</span>${wic(dd.weather_code[i])}<b class="num">${Math.round(dd.temperature_2m_max[i])}°</b><span class="num">${Math.round(dd.temperature_2m_min[i])}°</span></div>`).join('')}</div>`;
+}
+
+/* ---------- avaliações ---------- */
+async function loadRevs(){let R=[];try{R=await api('avaliacoes')}catch(e){}
+ $('#revs').innerHTML=R.length?R.map(r=>`<div class="rev"><span class="stars">${'★'.repeat(r.nota)}${'☆'.repeat(5-r.nota)}</span><p>${esc(r.texto)}</p><small>${esc(r.nome)} · ${new Date(r.criado).toLocaleDateString(LOC[L],{month:'long',year:'numeric'})}</small></div>`).join(''):`<p class="empty" style="flex-basis:100%">${t('noRev')}</p>`}
+
+/* ---------- pesquisa rápida ---------- */
 const qi=$('#qi'),qo=$('#qo');
 qi.min=today();qi.value=addDays(today(),7);qo.min=addDays(qi.value,1);qo.value=addDays(qi.value,2);
 qi.addEventListener('change',()=>{qo.min=addDays(qi.value,1);if(qo.value<=qi.value)qo.value=addDays(qi.value,1)});
-$('#quick').addEventListener('submit',e=>{e.preventDefault();mode='stay';S.ci=qi.value;S.co=qo.value;S.g=+$('#qg').value;step=1;go('reservar')});
+$('#quick').addEventListener('submit',e=>{e.preventDefault();mode='stay';S.ci=qi.value;S.co=qo.value;S.g=+$('#qg').value;calM=null;step=0;go('reservar')});
 
-/* passos */
-const TITLES={stay:['Datas e hóspedes','Escolha o alojamento','Experiências e pratos','Os seus dados'],table:['Mesa e pratos','Os seus dados']};
-const last=()=>TITLES[mode].length-1;
-const stepper=(k,v)=>`<div class="cnt"><button type="button" data-c="${k}" data-d="-1" aria-label="Menos">−</button><span class="num" id="n-${k}">${v}</span><button type="button" data-c="${k}" data-d="1" aria-label="Mais">+</button></div>`;
-const dataForm=()=>`<div class="panel"><div class="two"><div class="f"><label for="nm">Nome</label><input id="nm" autocomplete="name" value="${esc(S.name)}"></div><div class="f"><label for="ph">Telefone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="9xx xxx xxx" value="${esc(S.phone)}"></div></div>
- <div class="f" style="margin-top:12px"><label for="nt">Pedidos especiais</label><textarea id="nt" placeholder="Aniversário, hora de chegada, alergias...">${esc(S.note)}</textarea></div></div>`;
+/* ---------- calendário ---------- */
+function fitRooms(){const r=ROOMS.find(r=>r.id===S.room);if(r)S.rooms=Math.max(S.rooms,Math.ceil(S.g/(r.cap+(r.extra?1:0))))}
+async function loadMonth(){
+ const y=calM.getFullYear(),m=calM.getMonth();const de=iso(new Date(y,m,1)),ate=iso(new Date(y,m+1,1));const key=S.room+de;
+ if(avail[key]||ONLINE===false)return;
+ try{const r=await api(`disp?quarto=${S.room}&de=${de}&ate=${ate}`);avail[key]=r.livres;ONLINE=true}catch(e){ONLINE=false}
+ drawCal();
+}
+function livre(d){const k=S.room+d.slice(0,8)+'01';const a=avail[k];if(!a)return null;return a[d]}
+function drawCal(){
+ const box=$('#calBox');if(!box)return;
+ const y=calM.getFullYear(),m=calM.getMonth();const first=new Date(y,m,1);const lead=(first.getDay()+6)%7;const n=new Date(y,m+1,0).getDate();
+ const wd=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(LOC[L],{weekday:'narrow'}));
+ let h=`<div class="calh"><button type="button" id="cPrev" aria-label="‹">‹</button><b>${first.toLocaleDateString(LOC[L],{month:'long',year:'numeric'})}</b><button type="button" id="cNext" aria-label="›">›</button></div><div class="cal">${wd.map(w=>`<span class="dw">${w}</span>`).join('')}${'<span></span>'.repeat(lead)}`;
+ const td=today();
+ for(let d=1;d<=n;d++){const ds=iso(new Date(y,m,d));const lv=livre(ds);const past=ds<td;const full=lv!=null&&lv<S.rooms;
+  const sel=ds===S.ci||ds===S.co;const mid=S.ci&&S.co&&ds>S.ci&&ds<S.co;
+  h+=`<button type="button" data-day="${ds}" class="${sel?'sel':mid?'mid':full&&!past?'full':''}" ${past?'disabled':''}>${d}${!past&&lv!=null?`<small>${full?t('full'):lv+' '+t('free')}</small>`:''}</button>`}
+ h+=`</div><div class="legend"><span>${t('calHint')}</span>${ONLINE===false?`<span>${t('offline')}</span>`:''}</div><p class="num" style="margin:10px 0 0;font-weight:700">${S.ci&&S.co?`${fmt(S.ci)} → ${fmt(S.co)} · ${t('nights',{n:nightsOf(S.ci,S.co)})}`:S.ci?fmt(S.ci)+' → …':''}</p>`;
+ box.innerHTML=h;
+ $('#cPrev').disabled=y===new Date().getFullYear()&&m<=new Date().getMonth();
+ $('#cPrev').onclick=()=>{calM=new Date(y,m-1,1);drawCal();loadMonth()};
+ $('#cNext').onclick=()=>{calM=new Date(y,m+1,1);drawCal();loadMonth()};
+}
+function pickDay(ds){
+ const lv=livre(ds);
+ if(!S.ci||S.co||ds<=S.ci){if(lv!=null&&lv<S.rooms){$('#warn').textContent=t('eFull');return}S.ci=ds;S.co=''}
+ else{let d=S.ci;while(d<ds){const l=livre(d);if(l!=null&&l<S.rooms){$('#warn').textContent=t('eFull');S.ci=ds;S.co='';drawCal();return}d=addDays(d,1)}S.co=ds}
+ $('#warn').textContent='';drawCal();
+}
+
+/* ---------- passos ---------- */
+const FLOW={stay:['sRoom','sDates','sExtras','sData'],table:['sTable','sData']};
+const last=()=>FLOW[mode].length-1;
+const stepper=(k,v)=>`<div class="cnt"><button type="button" data-c="${k}" data-d="-1" aria-label="−">−</button><span class="num" id="n-${k}">${v}</span><button type="button" data-c="${k}" data-d="1" aria-label="+">+</button></div>`;
+const dataForm=()=>`<div class="panel"><div class="two"><div class="f"><label for="nm">${t('name')}</label><input id="nm" autocomplete="name" value="${esc(S.name)}"></div><div class="f"><label for="ph">${t('phone')}</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="9xx xxx xxx" value="${esc(S.phone)}"></div></div>
+ <div class="f" style="margin-top:12px"><label for="nt">${t('special')}</label><textarea id="nt" placeholder="${t('specialPh')}">${esc(S.note)}</textarea></div></div>`;
 function bindData(){[['nm','name'],['ph','phone'],['nt','note']].forEach(([id,k])=>$('#'+id).oninput=e=>{S[k]=e.target.value})}
+function dishPanel(title,sub){const ol=orderList();return `<div class="panel"><h3>${title}</h3>${ol.length?`<div class="sum">${ol.map(([id,q])=>`<div><span>${DISH[id]}</span><span class="num">× ${q}</span></div>`).join('')}</div>`:`<p style="color:var(--mute);margin:0">${sub}</p>`}<p style="margin:12px 0 0"><button class="btn ghost" type="button" data-go="restaurante">${ol.length?t('changeDish'):t('seeMenu')}</button></p></div>`}
 function renderStep(){
  $('#warn').textContent='';
- const done=step>last();
- $('#steps').innerHTML=TITLES[mode].map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
- $('#stepTitle').textContent=done?'Pedido pronto':TITLES[mode][step];
- $('#stepNav').style.display=done?'none':'flex';
- $('#back').style.visibility=step?'visible':'hidden';
- $('#next').innerHTML=step===last()?I.wa+'Enviar pedido por WhatsApp':'Continuar';
- if(done) return;
  const B=$('#stepBody');
+ if(step>=99){$('#stepTitle').textContent=t('done');$('#stepNav').style.display='none';$('#steps').innerHTML=FLOW[mode].map(()=>'<i class="on"></i>').join('');B.innerHTML=doneHtml();return}
+ $('#steps').innerHTML=FLOW[mode].map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+ $('#stepTitle').textContent=t(FLOW[mode][step]);
+ $('#stepNav').style.display='flex';$('#back').style.visibility=step?'visible':'hidden';
+ $('#next').innerHTML=step===last()?t('send'):t('next');
  if(mode==='table'){
-  if(step===0){
-   if(!T.date)T.date=S.ci||today();
-   const ol=orderList();
-   B.innerHTML=`<div class="panel"><div class="two"><div class="f"><label for="td">Dia</label><input type="date" id="td" min="${today()}" value="${T.date}"></div><div class="f"><label for="tt">Hora</label><select id="tt">${['08:00','09:00','12:30','13:30','15:00','18:00','19:30','20:00','21:00','22:00'].map(h=>`<option ${h===T.time?'selected':''}>${h}</option>`).join('')}</select></div></div>
-    <div class="opt" style="margin-top:12px"><span><b>Pessoas</b></span>${stepper('p',T.p)}</div>
-    <p style="margin:14px 0 6px;font-weight:600">Onde prefere ficar</p><div class="zones">${ZONES.map(z=>`<button type="button" data-z="${z}" aria-pressed="${z===T.zone}">${z}</button>`).join('')}</div></div>
-    <div class="panel"><h3>Pratos encomendados</h3>${ol.length?`<div class="sum">${ol.map(([id,q])=>`<div><span>${DISH[id]}</span><span class="num">× ${q}</span></div>`).join('')}</div>`:'<p style="color:var(--mute);margin:0">Ainda sem pratos.</p>'}<p style="margin:12px 0 0"><button class="btn ghost" type="button" data-go="restaurante">${ol.length?'Mudar pratos':'Escolher pratos do menu'}</button></p></div>`;
-   $('#td').onchange=e=>T.date=e.target.value;$('#tt').onchange=e=>T.time=e.target.value;
-  }
+  if(step===0){if(!T.date)T.date=S.ci||today();const Z=t('zones');
+   B.innerHTML=`<div class="panel"><div class="two"><div class="f"><label for="td">${t('day')}</label><input type="date" id="td" min="${today()}" value="${T.date}"></div><div class="f"><label for="tt">${t('hour')}</label><select id="tt">${['08:00','09:00','12:30','13:30','15:00','18:00','19:30','20:00','21:00','22:00'].map(h=>`<option ${h===T.time?'selected':''}>${h}</option>`).join('')}</select></div></div>
+    <div class="opt" style="margin-top:12px"><span><b>${t('people')}</b></span>${stepper('p',T.p)}</div>
+    <p style="margin:14px 0 6px;font-weight:600">${t('where')}</p><div class="zones">${Z.map((z,i)=>`<button type="button" data-z="${i}" aria-pressed="${i===T.zone}">${z}</button>`).join('')}</div></div>`+dishPanel(t('dishes'),t('noDish'));
+   $('#td').onchange=e=>T.date=e.target.value;$('#tt').onchange=e=>T.time=e.target.value}
   if(step===1){B.innerHTML=dataForm();bindData()}
-  return;
- }
+  return}
  if(step===0){
-  if(!S.ci){S.ci=addDays(today(),7);S.co=addDays(S.ci,2)}
-  B.innerHTML=`<div class="panel"><div class="two"><div class="f"><label for="ci">Entrada</label><input type="date" id="ci" min="${today()}" value="${S.ci}"></div><div class="f"><label for="co">Saída</label><input type="date" id="co" min="${addDays(S.ci,1)}" value="${S.co}"></div></div>
-   <div class="opt" style="margin-top:12px"><span><b>Hóspedes</b><small>Adultos e crianças</small></span>${stepper('g',S.g)}</div>
-   <p class="num" id="nN" style="margin:12px 0 0;color:var(--mute)"></p></div>`;
-  const ci=$('#ci'),co=$('#co');
-  const upd=()=>{S.ci=ci.value;S.co=co.value;const n=nights();$('#nN').textContent=n>0?`${n} noite${n>1?'s':''} · ${fmt(S.ci)} a ${fmt(S.co)}`:''};
-  ci.onchange=()=>{co.min=addDays(ci.value,1);if(co.value<=ci.value)co.value=addDays(ci.value,1);upd()};co.onchange=upd;upd();
- }
+  B.innerHTML=`<div class="panel"><div class="pick">${ROOMS.map(r=>`<button type="button" class="opt" data-pick="${r.id}" aria-pressed="${S.room===r.id}"><img src="img/${r.img}.webp" alt=""><span><b>${tx(r.n)}</b><small>${r.t.map(tx).join(' · ')}</small></span><span class="chk">${I.check}</span></button>`).join('')}</div>
+   <div class="opt" style="margin-top:12px"><span><b>${t('guests')}</b></span>${stepper('g',S.g)}</div>
+   <div class="opt" style="margin-top:10px"><span><b>${t('units')}</b><small id="capHint"></small></span>${stepper('rooms',S.rooms)}</div></div>`;hint()}
  if(step===1){
-  B.innerHTML=`<div class="panel"><div class="pick">${ROOMS.map(r=>`<button type="button" class="opt" data-pick="${r.id}" aria-pressed="${S.room===r.id}"><img src="img/${r.img}.webp" alt=""><span><b>${r.n}</b><small>${r.t.join(' · ')}</small></span><span class="chk">${I.check}</span></button>`).join('')}</div>
-   <div class="opt" style="margin-top:12px"><span><b>Quartos / tendas</b><small id="capHint"></small></span>${stepper('rooms',S.rooms)}</div></div>`;
-  hint();
- }
+  if(!calM){const b=S.ci||today();calM=new Date(+b.slice(0,4),+b.slice(5,7)-1,1)}
+  B.innerHTML=`<div class="panel"><p style="margin:0 0 12px;color:var(--mute)">${roomN(S.room)} · ${S.rooms} × · ${S.g} ${t('guests').toLowerCase()}</p><div id="calBox"></div></div>`;drawCal();loadMonth()}
  if(step===2){
-  const ol=orderList();
-  B.innerHTML=`<div class="panel"><div class="pick">${EXPS.map(x=>`<button type="button" class="opt" data-tog="${x.id}" aria-pressed="${S.extras.includes(x.id)}"><img src="img/${x.img}.webp" alt=""><span><b>${x.n}</b><small>${x.d}</small></span><span class="chk">${I.check}</span></button>`).join('')}</div></div>
-   <div class="panel"><h3>Pratos à espera</h3><p style="color:var(--mute);margin:0 0 12px">${ol.length?esc(orderText()):'Encomende a Lagosta à Queiroz ou outros pratos para o dia da chegada.'}</p><button class="btn ghost" type="button" data-go="restaurante">${ol.length?'Mudar pratos':'Ver menu'}</button></div>`;
- }
+  B.innerHTML=`<div class="panel"><div class="pick">${EXPS.map(x=>`<button type="button" class="opt" data-tog="${x.id}" aria-pressed="${S.extras.includes(x.id)}"><img src="img/${x.img}.webp" alt=""><span><b>${tx(x.n)}</b><small>${tx(x.d)}</small></span><span class="chk">${I.check}</span></button>`).join('')}</div></div>`+dishPanel(t('waiting'),t('waitingS'))}
  if(step===3){
-  const r=ROOMS.find(r=>r.id===S.room);
-  B.innerHTML=`<div class="panel"><h3>Resumo</h3><div class="sum">
-   <div><span>Datas</span><span class="num">${fmt(S.ci)} → ${fmt(S.co)}</span></div>
-   <div><span>Noites</span><span class="num">${nights()}</span></div>
-   <div><span>Hóspedes</span><span class="num">${S.g}</span></div>
-   <div><span>Alojamento</span><span>${S.rooms} × ${r?r.n:'—'}</span></div>
-   <div><span>Experiências</span><span>${S.extras.length?S.extras.map(id=>EXPS.find(x=>x.id===id).n).join(', '):'Nenhuma'}</span></div>
-   ${orderList().length?`<div><span>Pratos</span><span>${esc(orderText())}</span></div>`:''}</div></div>`+dataForm();
-  bindData();
- }
+  B.innerHTML=`<div class="panel"><h3>${t('summary')}</h3><div class="sum">
+   <div><span>${t('dates')}</span><span class="num">${fmt(S.ci)} → ${fmt(S.co)} · ${t('nights',{n:nightsOf(S.ci,S.co)})}</span></div>
+   <div><span>${t('guests')}</span><span class="num">${S.g}</span></div>
+   <div><span>${t('room')}</span><span>${S.rooms} × ${roomN(S.room)}</span></div>
+   <div><span>${t('exps')}</span><span>${S.extras.length?S.extras.map(expN).join(', '):t('none')}</span></div>
+   ${orderList().length?`<div><span>${t('dishes')}</span><span>${esc(orderText())}</span></div>`:''}</div></div>`+dataForm();bindData()}
 }
-function hint(){const r=ROOMS.find(r=>r.id===S.room),h=$('#capHint');if(!h)return;if(!r){h.textContent='Escolha primeiro o tipo';return}const cap=(r.cap+(r.extra?1:0))*S.rooms;h.textContent=cap>=S.g?`Cabem ${S.g} pessoa${S.g>1?'s':''}`:`Para ${S.g} pessoas precisa de mais ${r.id==='tenda'?'tendas':'quartos'}`}
+function hint(){const r=ROOMS.find(r=>r.id===S.room),h=$('#capHint');if(!h)return;if(!r){h.textContent=t('pickType');return}const cap=(r.cap+(r.extra?1:0))*S.rooms;h.textContent=cap>=S.g?t('fits',{n:S.g}):t('needMore',{n:S.g})}
 $('#stepBody').addEventListener('click',e=>{
+ const dy=e.target.closest('[data-day]');if(dy&&!dy.disabled){pickDay(dy.dataset.day);return}
  const c=e.target.closest('[data-c]');
- if(c){const k=c.dataset.c,obj=k==='p'?T:S,max=k==='rooms'?8:30;obj[k]=Math.max(1,Math.min(max,obj[k]+ +c.dataset.d));$('#n-'+k).textContent=obj[k];if(k==='rooms')hint()}
+ if(c){const k=c.dataset.c,obj=k==='p'?T:S,max=k==='rooms'?8:30;obj[k]=Math.max(1,Math.min(max,obj[k]+ +c.dataset.d));$('#n-'+k).textContent=obj[k];if(k==='g'){fitRooms();const n=$('#n-rooms');if(n)n.textContent=S.rooms}hint()}
  const p=e.target.closest('[data-pick]');
- if(p){S.room=p.dataset.pick;const r=ROOMS.find(r=>r.id===S.room);S.rooms=Math.max(S.rooms,Math.ceil(S.g/(r.cap+(r.extra?1:0))));$('#n-rooms').textContent=S.rooms;document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b===p));hint()}
- const t=e.target.closest('[data-tog]');
- if(t){const id=t.dataset.tog;S.extras=S.extras.includes(id)?S.extras.filter(x=>x!==id):[...S.extras,id];t.setAttribute('aria-pressed',S.extras.includes(id))}
+ if(p){S.room=p.dataset.pick;fitRooms();$('#n-rooms').textContent=S.rooms;document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b===p));hint()}
+ const tg=e.target.closest('[data-tog]');
+ if(tg){const id=tg.dataset.tog;S.extras=S.extras.includes(id)?S.extras.filter(x=>x!==id):[...S.extras,id];tg.setAttribute('aria-pressed',S.extras.includes(id))}
  const z=e.target.closest('[data-z]');
- if(z){T.zone=z.dataset.z;document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b===z))}
+ if(z){T.zone=+z.dataset.z;document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b===z))}
 });
 $('#back').onclick=()=>{step=Math.max(0,step-1);renderStep()};
-$('#next').onclick=()=>{
+$('#next').onclick=async()=>{
  const w=$('#warn');
- if(mode==='stay'&&step===0&&nights()<1){w.textContent='A data de saída tem de ser depois da entrada.';return}
- if(mode==='stay'&&step===1&&!S.room){w.textContent='Escolha um alojamento para continuar.';return}
- if(mode==='table'&&step===0&&!T.date){w.textContent='Escolha o dia da refeição.';return}
- if(step===last()){
-  if(!S.name.trim()||S.phone.replace(/\D/g,'').length<9){w.textContent='Indique o seu nome e um telefone com 9 dígitos.';return}
-  send();return}
+ if(mode==='stay'&&step===0&&!S.room){w.textContent=t('eRoom');return}
+ if(mode==='stay'&&step===1&&!(S.ci&&S.co&&S.co>S.ci)){w.textContent=t('eDates');return}
+ if(mode==='table'&&step===0&&!T.date){w.textContent=t('eDay');return}
+ if(step===last()){if(!S.name.trim()||S.phone.replace(/\D/g,'').length<9){w.textContent=t('eData');return}await send();return}
  step++;renderStep();window.scrollTo(0,0);
 };
-function send(){
- const code='QP-'+Math.random().toString(36).slice(2,7).toUpperCase();
+function waText(code){
  const dishes=orderList().length?orderText():'';
- let msg,item;
- if(mode==='table'){
-  msg=`Olá QPoint Cabo Ledo! Reserva de mesa ${code}\nNome: ${S.name}\nTelefone: ${S.phone}\nDia: ${fmt(T.date)} (${T.date}) às ${T.time}\nPessoas: ${T.p}\nZona: ${T.zone}\nPratos encomendados: ${dishes||'escolho no local'}${S.note?'\nPedidos: '+S.note:''}`;
-  item={code,kind:'Mesa',title:`Mesa para ${T.p} · ${T.zone}`,when:`${fmt(T.date)} às ${T.time}`,dishes};
- }else{
-  const r=ROOMS.find(r=>r.id===S.room);
-  msg=`Olá QPoint Cabo Ledo! Pedido de reserva ${code}\nNome: ${S.name}\nTelefone: ${S.phone}\nEntrada: ${fmt(S.ci)} (${S.ci})\nSaída: ${fmt(S.co)} (${S.co}) · ${nights()} noite(s)\nHóspedes: ${S.g}\nAlojamento: ${S.rooms} × ${r.n}\nExperiências: ${S.extras.length?S.extras.map(id=>EXPS.find(x=>x.id===id).n).join(', '):'nenhuma'}${dishes?'\nPratos encomendados: '+dishes:''}${S.note?'\nPedidos: '+S.note:''}`;
-  item={code,kind:'Estadia',title:`${S.rooms} × ${r.n} · ${S.g} hóspede(s)`,when:`${fmt(S.ci)} → ${fmt(S.co)}`,dishes};
- }
- const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
- item.url=url;const L=store.get();L.unshift(item);store.set(L);
- step=last()+1;renderStep();
- $('#steps').innerHTML=TITLES[mode].map(()=>'<i class="on"></i>').join('');
- $('#stepBody').innerHTML=`<div class="panel done"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8602f"/><path d="m20 33 8 8 16-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h3>Falta só um toque</h3><p style="color:var(--mute);margin:0">Abra o WhatsApp para enviar o pedido. A equipa confirma a disponibilidade e o preço.</p>
-  <div class="code num">${code}</div><br>
-  <a class="btn" href="${url}" target="_blank" rel="noopener">${I.wa}Abrir WhatsApp e enviar</a>
-  <p style="color:var(--mute);font-size:14px;margin:14px 0 0">Se o WhatsApp não abrir, ligue para <span class="num">+244 942 585 080</span>.</p>
-  <p style="margin:16px 0 0"><button class="btn ghost" type="button" id="again">Fazer outra reserva</button></p></div>`;
- $('#again').onclick=()=>{S={ci:'',co:'',g:2,room:'',rooms:1,extras:[],name:S.name,phone:S.phone,note:''};T={date:'',time:'20:00',p:2,zone:'Frente-mar'};order={};paintCounts();mode='stay';step=0;renderStep()};
- order={};paintCounts();
+ if(mode==='table')return `Olá QPoint Cabo Ledo! Reserva de mesa ${code}\nNome: ${S.name}\nTelefone: ${S.phone}\nDia: ${T.date} às ${T.time}\nPessoas: ${T.p}\nZona: ${D.pt.zones[T.zone]}\nPratos encomendados: ${dishes||'escolho no local'}${S.note?'\nPedidos: '+S.note:''}`;
+ return `Olá QPoint Cabo Ledo! Pedido de reserva ${code}\nNome: ${S.name}\nTelefone: ${S.phone}\nEntrada: ${S.ci}\nSaída: ${S.co} · ${nightsOf(S.ci,S.co)} noite(s)\nHóspedes: ${S.g}\nAlojamento: ${S.rooms} × ${ROOMS.find(r=>r.id===S.room).n.pt}\nExperiências: ${S.extras.length?S.extras.map(id=>EXPS.find(x=>x.id===id).n.pt).join(', '):'nenhuma'}${dishes?'\nPratos encomendados: '+dishes:''}${S.note?'\nPedidos: '+S.note:''}`;
 }
-function renderMine(){
- const L=store.get(),el=$('#myList');
- if(!L.length){el.innerHTML=`<div class="panel done"><h3>Ainda sem reservas</h3><p style="color:var(--mute)">Reserve uma estadia ou uma mesa; o pedido fica guardado aqui.</p><button class="btn" data-go="reservar">Fazer reserva</button></div>`;return}
- el.innerHTML=L.map(x=>`<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span class="tag">${esc(x.kind||'Estadia')}</span><span class="tag num">${esc(x.code)}</span></div>
-  <h3 style="margin:10px 0 4px">${esc(x.title||x.room||'')}</h3><p class="num" style="margin:0 0 8px;color:var(--mute)">${esc(x.when||'')}</p>
-  ${x.dishes?`<p style="margin:0 0 10px">Pratos: ${esc(x.dishes)}</p>`:''}
-  <a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${I.wa}Reenviar pelo WhatsApp</a></div>`).join('');
+async function send(){
+ const btn=$('#next');btn.disabled=true;
+ const body=mode==='table'?{tipo:'mesa',data:T.date,hora:T.time,zona:D.pt.zones[T.zone],hospedes:T.p,pratos:order,nome:S.name,tel:S.phone,notas:S.note,lingua:L}
+  :{tipo:'estadia',quarto:S.room,unidades:S.rooms,ci:S.ci,co:S.co,hospedes:S.g,extras:S.extras,pratos:order,nome:S.name,tel:S.phone,notas:S.note,lingua:L};
+ let code=null;
+ try{const r=await api('reserva',body);code=r.code;const M=LS.get('qp-codes',[]);M.unshift(code);LS.set('qp-codes',M)}
+ catch(e){if(e.status===409){$('#warn').textContent=t('eFull');btn.disabled=false;avail={};return}if(e.status&&e.status!==404){$('#warn').textContent=t('err');btn.disabled=false;return}}
+ btn.disabled=false;
+ const wc=code||'QP-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ doneData={code,url:'https://wa.me/'+WA+'?text='+encodeURIComponent(waText(wc)),wc};
+ order={};paintCounts();step=99;renderStep();
 }
+function doneHtml(){const d=doneData||{};
+ return `<div class="panel done"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8602f"/><path d="m20 33 8 8 16-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h3>${t('done')}</h3><p style="color:var(--mute);margin:0">${d.code?t('doneS'):t('sentWa')}</p><div class="code num">${esc(d.code||d.wc)}</div>
+  <div class="acts" style="justify-content:center">${d.code?`<button class="btn" type="button" data-go="pedidos">${t('seeMine')}</button><a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">${I.wa}${t('alsoWa')}</a>`:`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">${I.wa}${t('openSend')}</a>`}</div>
+  <p style="margin:16px 0 0"><button class="btn ghost" type="button" id="again">${t('again')}</button></p></div>`}
+document.addEventListener('click',e=>{if(e.target.id==='again'){S={ci:'',co:'',g:2,room:'',rooms:1,extras:[],name:S.name,phone:S.phone,note:''};T={date:'',time:'20:00',p:2,zone:0};calM=null;mode='stay';step=0;renderStep()}});
+
+/* ---------- as minhas reservas ---------- */
+let open={};
+async function renderMine(){
+ const el=$('#myList');const C=LS.get('qp-codes',[]);
+ if(!C.length){el.innerHTML=`<div class="panel done"><h3>${t('noMine')}</h3><p style="color:var(--mute)">${t('noMineS')}</p><button class="btn" data-go="reservar">${t('doBook')}</button></div>`;return}
+ el.innerHTML=`<p>${t('loading')}</p>`;
+ const R=(await Promise.all(C.slice(0,30).map(c=>api('reserva/'+c).catch(()=>null)))).filter(Boolean);
+ el.innerHTML=R.map(card).join('')||`<p class="empty">${t('noMine')}</p>`;
+}
+function card(r){
+ const isStay=r.tipo==='estadia';const td=today();
+ const title=isStay?t('stayFor',{u:r.unidades,r:roomN(r.quarto),n:r.hospedes}):t('mesaFor',{n:r.hospedes})+' · '+esc(r.zona||'');
+ const when=isStay?`${fmt(r.ci)} → ${fmt(r.co)}`:`${fmt(r.data)} · ${esc(r.hora)}`;
+ let pr={};try{pr=JSON.parse(r.pratos||'{}')}catch(e){}
+ const dish=Object.entries(pr).filter(([,q])=>q>0).map(([id,q])=>`${q} × ${DISH[id]||id}`).join(', ');
+ let money='';if(r.valor>0)money=`<div class="sum" style="margin-top:10px"><div><span>${t('total')}</span><span class="num">${kz(r.valor)}</span></div>${isStay?`<div><span>${t('deposit')}</span><span class="num">${r.sinal_pago?'✓ '+t('paid'):kz(r.valor*.3)}</span></div>`:''}</div>`;
+ const conf=r.estado==='confirmada';
+ const acts=[];
+ if(conf&&isStay&&r.valor>0&&!r.sinal_pago)acts.push(`<button class="btn" type="button" data-act="pay" data-code="${r.code}">${t('pay')}</button>`);
+ if(conf&&isStay&&!r.checkin)acts.push(`<button class="btn ghost" type="button" data-act="ck" data-code="${r.code}">${t('checkin')}</button>`);
+ if(conf&&isStay&&r.checkin)acts.push(`<span class="tag">${I.check}${t('checkinDone')}</span>`);
+ if(conf&&isStay&&td>=r.ci&&!LS.get('qp-rated-'+r.code,false))acts.push(`<button class="btn ghost" type="button" data-act="rate" data-code="${r.code}">${t('rateT')}</button>`);
+ let extra='';
+ if(open[r.code]==='pay')extra=`<div class="panel" style="margin:12px 0 0"><h3>${t('pay')} · ${kz(r.valor*.3)}</h3><button class="btn" type="button" data-act="payNow" data-code="${r.code}">${t('payNow')}</button><p class="demo">${t('payDemo')}</p></div>`;
+ if(open[r.code]==='ck')extra=`<div class="panel" style="margin:12px 0 0"><h3>${t('checkin')}</h3><div class="two"><div class="f"><label>${t('doc')}</label><input id="ck-doc"></div><div class="f"><label>${t('nat')}</label><input id="ck-nat"></div><div class="f"><label>${t('arr')}</label><input id="ck-arr" type="time" value="14:00"></div><div class="f"><label>${t('plate')}</label><input id="ck-plate"></div></div><div class="f" style="margin-top:12px"><label>${t('obs')}</label><textarea id="ck-obs"></textarea></div><p style="margin:12px 0 0"><button class="btn" type="button" data-act="ckSend" data-code="${r.code}">${t('saveCk')}</button></p></div>`;
+ if(open[r.code]==='rate')extra=`<div class="panel" style="margin:12px 0 0"><h3>${t('rateT')}</h3><p style="margin:0 0 10px;color:var(--mute)">${t('rateS')}</p><div class="rate" id="rate">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" class="${n<=5?'on':''}">★</button>`).join('')}</div><div class="f" style="margin-top:12px"><label>${t('rateTx')}</label><textarea id="rv-tx"></textarea></div><p style="margin:12px 0 0"><button class="btn" type="button" data-act="rvSend" data-code="${r.code}">${t('sendRate')}</button></p></div>`;
+ return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="badge b-${esc(r.estado)}">${t(r.estado)}</span><span class="tag num">${esc(r.code)}</span></div>
+  <h3 style="margin:10px 0 4px">${title}</h3><p class="num" style="margin:0;color:var(--mute)">${when}</p>${dish?`<p style="margin:6px 0 0">${esc(dish)}</p>`:''}${r.admin_nota?`<p style="margin:6px 0 0;color:var(--sea)">${esc(r.admin_nota)}</p>`:''}${money}
+  ${acts.length?`<div class="acts">${acts.join('')}</div>`:''}${extra}</div>`}
+let stars=5;
+$('#myList').addEventListener('click',async e=>{
+ const s=e.target.closest('[data-star]');if(s){stars=+s.dataset.star;document.querySelectorAll('#rate button').forEach(b=>b.classList.toggle('on',+b.dataset.star<=stars));return}
+ const b=e.target.closest('[data-act]');if(!b)return;const code=b.dataset.code,a=b.dataset.act;
+ if(a==='pay'||a==='ck'||a==='rate'){open[code]=open[code]===a?null:a;stars=5;renderMine();return}
+ b.disabled=true;
+ try{
+  if(a==='payNow')await api('reserva/'+code+'/pagar',{});
+  if(a==='ckSend')await api('reserva/'+code+'/checkin',{doc:$('#ck-doc').value,nacionalidade:$('#ck-nat').value,chegada:$('#ck-arr').value,matricula:$('#ck-plate').value,obs:$('#ck-obs').value});
+  if(a==='rvSend'){await api('avaliacao',{code,nota:stars,texto:$('#rv-tx').value});LS.set('qp-rated-'+code,true);alertBox(t('rated'))}
+  open[code]=null;renderMine();
+ }catch(err){b.disabled=false;alertBox(t('err'))}
+});
+function alertBox(msg){const d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:50;font-weight:600';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+function renderAll(){applyLang();renderCards();renderWx();loadRevs();if($('#v-reservar').classList.contains('on'))renderStep();if($('#v-pedidos').classList.contains('on'))renderMine();cartBar()}
+applyLang();renderCards();loadWx();loadRevs();
 go(location.hash.slice(1)||'inicio');
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
