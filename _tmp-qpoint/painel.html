@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QPoint — Painel de reservas</title>
+<meta name="theme-color" content="#083a43">
+<link rel="icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0a1c20);--card:light-dark(#fff,#10292e);--soft:light-dark(#eef4f1,#14343a);--ink:light-dark(#10282d,#eaf2ef);--mute:light-dark(#566b6f,#a4bcbc);--sea:light-dark(#0b4f5a,#5cc2c4);--seaD:#083a43;--sun:#e8602f;--line:light-dark(#dde6e2,#21454b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--sun);color:#fff;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--sea);border:1.5px solid var(--line)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn.red{background:#b3361b}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;min-height:42px;font-size:16px;width:100%}
+header{background:var(--seaD);color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+header img{height:34px;filter:invert(1)}
+.w{max-width:1180px;margin:0 auto;padding:0 16px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.tabs button{border:0;background:none;padding:14px 14px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.on{color:var(--sun);border-color:var(--sun)}
+main{padding:18px 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font:600 30px/1.1 Fraunces,serif}.kpi small{color:var(--mute)}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.box h3{font-size:20px;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row small{color:var(--mute)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.b-pendente{background:#fff1d6;color:#8a5a00}.b-confirmada{background:#dff3e3;color:#21642f}.b-cancelada{background:#fde2dc;color:#9b2c14}
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.res .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.res h3{font-size:19px;margin:6px 0 2px}
+.res .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;font-size:14px}
+.res .g div{background:var(--soft);border-radius:10px;padding:8px}
+.res .g small{display:block;color:var(--mute)}
+@media(max-width:640px){.res .g{grid-template-columns:1fr 1fr}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.acts input{width:150px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:700;color:var(--mute)}
+.filters button.on{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.occ{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:10px;align-items:center;padding:8px 0}
+.heat{display:grid;grid-template-columns:110px repeat(30,minmax(0,1fr));gap:2px;font-size:11px;overflow-x:auto}
+.heat span{height:26px;border-radius:4px;display:grid;place-items:center}
+.login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center}
+.login input{text-align:center;font-size:24px;letter-spacing:.3em;margin:14px 0}
+.wxr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+.wxr div{background:var(--soft);border-radius:10px;padding:8px 2px}.wxr b{display:block;font-size:15px}
+.empty{color:var(--mute);padding:10px 0}
+.copy{display:flex;gap:6px}.copy input{font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="/img/logo.webp" alt="QPoint"><span style="font-weight:700">Painel de reservas</span></div></header>
+<div id="app"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOMES={std:'Quarto Standard',vista:'Quarto Vista Mar',frente:'Quarto Frente Mar',pano:'Quarto Panorâmico',tenda:'Tenda QPoint'};
+const EXP={mesa:'Mesa na Areia',lounge:'Lounge Pôr-do-sol',fogo:'Fogueira Privada',luau:'Luau'};
+const DISH={lagosta:'Lagosta à Queiroz','cam-pic':'Camarão graúdo picante','cam-alho':'Camarão graúdo ao alho',choco:'Choco frito',sopa:'Sopa do dia',moelas:'Moelas',frango:'Frango à Passarinho',chourico:'Chouriço assado',picapau:'Pica-Pau',tosta:'Tosta à Queiroz',ovos:'Ovos variados',sumos:'Sumos naturais'};
+const pad=n=>String(n).padStart(2,'0');const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=iso(new Date());const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>s?new Date(s+'T12:00').toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'}):'—';
+const kz=n=>new Intl.NumberFormat('pt-PT').format(Math.round(n))+' Kz';
+let PIN='';try{PIN=sessionStorage.getItem('qp-pin')||''}catch(e){}
+let DATA=null,TAB='hoje',FIL='pendente',WX=null;
+async function api(p,body){const r=await fetch('/api/'+p,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-pin':PIN},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'erro'),{status:r.status});return j}
+function login(msg){$('#app').innerHTML=`<div class="login"><h2>Entrar no painel</h2><p style="color:var(--mute);margin:8px 0 0">Código de acesso do resort</p><form id="lf"><input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8" autofocus><button class="btn" style="width:100%">Entrar</button></form><p style="color:#b3361b;min-height:1em">${msg||''}</p></div>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();PIN=$('#pin').value.trim();try{await load();try{sessionStorage.setItem('qp-pin',PIN)}catch(e){}}catch(err){login('Código errado.')}}}
+async function load(){DATA=await api('admin/resumo');render();if(!WX)api('tempo').then(w=>{WX=w;if(TAB==='hoje')render()}).catch(()=>{})}
+const nights=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const pr=r=>{try{return Object.entries(JSON.parse(r.pratos||'{}')).filter(([,q])=>q>0)}catch(e){return[]}};
+const ex=r=>{try{return JSON.parse(r.extras||'[]')}catch(e){return[]}};
+const telWa=t=>{let d=String(t||'').replace(/\D/g,'');if(d.length===9)d='244'+d;return d};
+function waLink(r,kind){const nome=(r.nome||'').split(' ')[0];let m;
+ const quando=r.tipo==='estadia'?`de ${fmt(r.ci)} a ${fmt(r.co)}`:`${fmt(r.data)} às ${r.hora}`;
+ if(kind==='conf')m=`Olá ${nome}! A sua reserva ${r.code} no QPoint Cabo Ledo está confirmada, ${quando}.${r.valor>0?` Valor: ${kz(r.valor)}.`+(r.tipo==='estadia'?` Para garantir, pague o sinal de ${kz(r.valor*.3)} na app, em «Reservas».`:''):''} Até breve!`;
+ else if(kind==='lem')m=`Olá ${nome}! Lembramos a sua reserva ${r.code} no QPoint Cabo Ledo, ${quando}. ${r.tipo==='estadia'?'Pode fazer já o check-in online na app, em «Reservas». ':''}Qualquer dúvida, estamos aqui.`;
+ else if(kind==='aval')m=`Olá ${nome}! Obrigado pela estadia no QPoint Cabo Ledo. Se puder, deixe a sua avaliação na app, em «Reservas». Ajuda-nos muito!`;
+ else m=`Olá ${nome}, a sua reserva ${r.code} no QPoint Cabo Ledo não pôde ser confirmada para ${quando}. Podemos sugerir outras datas?`;
+ return 'https://wa.me/'+telWa(r.tel)+'?text='+encodeURIComponent(m)}
+function resCard(r){
+ const st=r.tipo==='estadia';const ck=r.checkin?JSON.parse(r.checkin):null;const P=pr(r),E=ex(r);
+ return `<div class="res"><div class="top"><span><span class="badge b-${esc(r.estado)}">${esc(r.estado)}</span> <span class="num" style="color:var(--mute)">${esc(r.code)} · ${new Date(r.criado).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></span>${r.sinal_pago?'<span class="badge b-confirmada">Sinal pago (demonstração)</span>':''}</div>
+ <h3>${esc(r.nome)} · ${st?`${r.unidades} × ${NOMES[r.quarto]||r.quarto}`:'Mesa · '+esc(r.zona)}</h3>
+ <div class="g"><div><small>${st?'Datas':'Dia e hora'}</small><b class="num">${st?`${fmt(r.ci)} → ${fmt(r.co)} (${nights(r.ci,r.co)} n.)`:`${fmt(r.data)} · ${esc(r.hora)}`}</b></div><div><small>Pessoas</small><b>${r.hospedes}</b></div><div><small>Telefone</small><b class="num">${esc(r.tel)}</b></div>
+ ${E.length?`<div><small>Experiências</small>${E.map(x=>EXP[x]||x).join(', ')}</div>`:''}${P.length?`<div><small>Pratos encomendados</small>${P.map(([id,q])=>q+' × '+(DISH[id]||id)).join(', ')}</div>`:''}${r.notas?`<div><small>Pedidos</small>${esc(r.notas)}</div>`:''}
+ ${ck?`<div><small>Check-in online</small>Doc. ${esc(ck.doc)} · ${esc(ck.nacionalidade)} · chega ${esc(ck.chegada)}${ck.matricula?' · '+esc(ck.matricula):''}</div>`:''}<div><small>Idioma</small>${esc((r.lingua||'pt').toUpperCase())}</div></div>
+ <div class="acts"><input type="number" min="0" step="1000" placeholder="Valor total (Kz)" value="${r.valor||''}" data-val="${r.code}">
+ ${r.estado!=='confirmada'?`<button class="btn sm" data-set="confirmada" data-code="${r.code}">Confirmar</button>`:''}${r.estado!=='cancelada'?`<button class="btn sm ghost" data-set="cancelada" data-code="${r.code}">Cancelar</button>`:''}
+ <a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(r,r.estado==='cancelada'?'canc':'conf')}">WhatsApp: ${r.estado==='cancelada'?'avisar':'confirmação'}</a>${r.estado==='confirmada'?`<a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(r,'lem')}">Lembrete</a>${st&&r.co<=today?`<a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(r,'aval')}">Pedir avaliação</a>`:''}`:''}</div></div>`}
+function inv(q){return +DATA.config['inv_'+q]||1}
+function used(q,d){let n=0;for(const r of DATA.reservas)if(r.tipo==='estadia'&&r.quarto===q&&r.estado!=='cancelada'&&r.ci<=d&&r.co>d)n+=r.unidades||1;return n}
+function render(){
+ const R=DATA.reservas;const pend=R.filter(r=>r.estado==='pendente').length;
+ const chegam=R.filter(r=>r.tipo==='estadia'&&r.estado==='confirmada'&&(r.ci===today||r.ci===addDays(today,1)));
+ const saem=R.filter(r=>r.tipo==='estadia'&&r.estado==='confirmada'&&r.co===today);
+ const mesas=R.filter(r=>r.tipo==='mesa'&&r.estado!=='cancelada'&&(r.data===today||r.data===addDays(today,1)));
+ let occT=0,occU=0;for(let i=0;i<30;i++){const d=addDays(today,i);for(const q in NOMES){occT+=inv(q);occU+=Math.min(inv(q),used(q,d))}}
+ const fat=R.filter(r=>r.estado==='confirmada'&&r.valor>0&&(r.ci||r.data||'').slice(0,7)===today.slice(0,7)).reduce((a,r)=>a+r.valor,0);
+ const cozinha={};for(const r of R)if(r.estado!=='cancelada'){const d=r.tipo==='mesa'?r.data:r.ci;if(d===today||d===addDays(today,1))for(const [id,q] of pr(r)){const k=(d===today?'Hoje':'Amanhã')+'|'+id;cozinha[k]=(cozinha[k]||0)+q}}
+ const tabs=[['hoje','Hoje'],['reservas','Reservas'+(pend?` (${pend})`:'')],['ocupacao','Ocupação'],['avaliacoes','Avaliações'],['definicoes','Definições']];
+ let h=`<nav class="tabs"><div class="w" style="display:flex;gap:4px">${tabs.map(([k,n])=>`<button data-tab="${k}" class="${TAB===k?'on':''}">${n}</button>`).join('')}</div></nav><main class="w">`;
+ if(TAB==='hoje'){
+  h+=`<div class="kpis"><div class="kpi"><small>Por confirmar</small><b class="num">${pend}</b></div><div class="kpi"><small>Ocupação 30 dias</small><b class="num">${occT?Math.round(occU/occT*100):0}%</b></div><div class="kpi"><small>Chegadas hoje e amanhã</small><b class="num">${chegam.length}</b></div><div class="kpi"><small>Confirmado este mês</small><b class="num" style="font-size:22px">${kz(fat)}</b></div></div>
+  <div class="cols"><div class="box"><h3>Chegadas</h3>${chegam.length?chegam.map(r=>`<div class="row"><span><b>${esc(r.nome)}</b><br><small>${fmt(r.ci)} · ${r.unidades} × ${NOMES[r.quarto]} · ${r.checkin?'check-in feito':'sem check-in'}</small></span><a class="btn sm ghost" href="${waLink(r,'lem')}" target="_blank" rel="noopener">Lembrete</a></div>`).join(''):'<p class="empty">Ninguém chega hoje nem amanhã.</p>'}
+   <h3 style="margin-top:14px">Saídas hoje</h3>${saem.length?saem.map(r=>`<div class="row"><span><b>${esc(r.nome)}</b><br><small>${NOMES[r.quarto]}</small></span><a class="btn sm ghost" href="${waLink(r,'aval')}" target="_blank" rel="noopener">Pedir avaliação</a></div>`).join(''):'<p class="empty">Sem saídas hoje.</p>'}</div>
+  <div class="box"><h3>Mesas hoje e amanhã</h3>${mesas.length?mesas.map(r=>`<div class="row"><span><b>${esc(r.nome)} · ${r.hospedes} pessoas</b><br><small>${fmt(r.data)} às ${esc(r.hora)} · ${esc(r.zona)}</small></span><span class="badge b-${r.estado}">${r.estado}</span></div>`).join(''):'<p class="empty">Sem mesas reservadas.</p>'}
+   <h3 style="margin-top:14px">Para a cozinha</h3>${Object.keys(cozinha).length?Object.entries(cozinha).sort().map(([k,q])=>{const [d,id]=k.split('|');return `<div class="row"><span>${DISH[id]||id}<br><small>${d}</small></span><b class="num">× ${q}</b></div>`}).join(''):'<p class="empty">Nenhum prato encomendado para hoje ou amanhã.</p>'}</div></div>
+  <div class="box"><h3>Tempo em Cabo Ledo</h3>${WX&&WX.meteo&&WX.meteo.daily?`<p style="margin:0 0 10px">Agora ${Math.round(WX.meteo.current.temperature_2m)}° · vento ${Math.round(WX.meteo.current.wind_speed_10m)} km/h${WX.mar&&WX.mar.current?` · mar ${Math.round(WX.mar.current.sea_surface_temperature)}° · ondas ${WX.mar.current.wave_height.toFixed(1)} m`:''} · pôr-do-sol ${WX.meteo.daily.sunset[0].slice(11,16)}</p><div class="wxr">${WX.meteo.daily.time.map((d,i)=>`<div>${new Date(d+'T12:00').toLocaleDateString('pt-PT',{weekday:'short'})}<b class="num">${Math.round(WX.meteo.daily.temperature_2m_max[i])}°</b><span class="num">chuva ${WX.meteo.daily.precipitation_probability_max[i]??0}%</span><br><span class="num">vento ${Math.round(WX.meteo.daily.wind_speed_10m_max[i])}</span>${WX.mar&&WX.mar.daily?`<br><span class="num">ondas ${WX.mar.daily.wave_height_max[i].toFixed(1)} m</span>`:''}</div>`).join('')}</div>`:'<p class="empty">A carregar a previsão…</p>'}</div>`}
+ if(TAB==='reservas'){
+  const F=[['pendente','Por confirmar'],['confirmada','Confirmadas'],['cancelada','Canceladas'],['todas','Todas']];
+  const L=R.filter(r=>FIL==='todas'||r.estado===FIL);
+  h+=`<div class="filters">${F.map(([k,n])=>`<button data-fil="${k}" class="${FIL===k?'on':''}">${n}</button>`).join('')}<button data-reload style="margin-left:auto">Atualizar</button></div>${L.length?L.map(resCard).join(''):'<div class="box empty">Sem reservas nesta lista.</div>'}`}
+ if(TAB==='ocupacao'){
+  h+=`<div class="box"><h3>Ocupação nos próximos 30 dias</h3>${Object.keys(NOMES).map(q=>{let u=0;for(let i=0;i<30;i++)u+=Math.min(inv(q),used(q,addDays(today,i)));const p=Math.round(u/(inv(q)*30)*100);return `<div class="occ"><span>${NOMES[q]} <small style="color:var(--mute)">(${inv(q)})</small></span><div class="bar"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div>`}).join('')}</div>
+  <div class="box"><h3>Dia a dia</h3><div class="heat"><span></span>${[...Array(30)].map((_,i)=>`<span>${+addDays(today,i).slice(8)}</span>`).join('')}${Object.keys(NOMES).map(q=>`<span style="justify-content:start">${NOMES[q].replace('Quarto ','')}</span>`+[...Array(30)].map((_,i)=>{const u=used(q,addDays(today,i)),n=inv(q),f=n?u/n:0;return `<span title="${u}/${n}" style="background:color-mix(in srgb,var(--sun) ${Math.round(f*100)}%,var(--soft));color:${f>.6?'#fff':'inherit'}">${n-u}</span>`}).join('')).join('')}</div><p style="color:var(--mute);margin:10px 0 0">Os números são unidades livres em cada dia. Reservas canceladas não contam.</p></div>`}
+ if(TAB==='avaliacoes'){
+  const A=DATA.avaliacoes;h+=A.length?A.map(a=>`<div class="res"><div class="top"><span style="color:var(--sun);font-size:18px">${'★'.repeat(a.nota)}${'☆'.repeat(5-a.nota)}</span><span class="badge ${a.aprovada?'b-confirmada':'b-pendente'}">${a.aprovada?'publicada':'por aprovar'}</span></div><p>${esc(a.texto)||'<i>sem texto</i>'}</p><small style="color:var(--mute)">${esc(a.nome)} · ${esc(a.code)}</small><div class="acts">${a.aprovada?`<button class="btn sm ghost" data-av="${a.id}" data-ap="0">Retirar da app</button>`:`<button class="btn sm" data-av="${a.id}" data-ap="1">Publicar na app</button>`}<button class="btn sm red" data-av="${a.id}" data-del="1">Apagar</button></div></div>`).join(''):'<div class="box empty">Ainda sem avaliações. Aparecem aqui quando os hóspedes avaliarem a estadia.</div>'}
+ if(TAB==='definicoes'){
+  const base=location.origin;
+  h+=`<div class="box"><h3>Unidades por tipo</h3><p style="color:var(--mute);margin:0 0 10px">Quantos quartos ou tendas de cada tipo há para reservar. O calendário da app usa estes números.</p>${Object.keys(NOMES).map(q=>`<div class="occ"><span>${NOMES[q]}</span><input type="number" min="0" max="99" data-inv="${q}" value="${inv(q)}" style="max-width:120px"><span></span></div>`).join('')}</div>
+  <div class="box"><h3>Booking.com, Airbnb e outros</h3><p style="color:var(--mute);margin:0 0 10px">1. Para as plataformas verem as reservas da app, copie o link de cada tipo e cole-o na sincronização de calendário (iCal) da Booking ou do Airbnb.</p>${Object.keys(NOMES).map(q=>`<div class="occ"><span>${NOMES[q]}</span><div class="copy"><input readonly value="${base}/ical/${q}.ics"><button class="btn sm ghost" data-copy="${base}/ical/${q}.ics">Copiar</button></div><span></span></div>`).join('')}
+  <p style="color:var(--mute);margin:14px 0 10px">2. Para a app bloquear os dias reservados lá fora, cole aqui o link iCal que a Booking ou o Airbnb dão (um por linha).</p>${Object.keys(NOMES).map(q=>`<div class="occ" style="align-items:start"><span>${NOMES[q]}</span><textarea data-ical="${q}" rows="2" placeholder="https://admin.booking.com/...ics">${esc(DATA.config['ical_'+q])}</textarea><span></span></div>`).join('')}
+  <p><button class="btn" data-savecfg>Guardar definições</button></p></div>`}
+ $('#app').innerHTML=h+'</main>';
+}
+document.addEventListener('click',async e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){TAB=tb.dataset.tab;render();return}
+ const f=e.target.closest('[data-fil]');if(f){FIL=f.dataset.fil;render();return}
+ if(e.target.closest('[data-reload]')){await load();return}
+ const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);cp.textContent='Copiado'}catch(err){}return}
+ const s=e.target.closest('[data-set]');if(s){const code=s.dataset.code;const v=document.querySelector(`[data-val="${code}"]`).value;s.disabled=true;await api('admin/reserva/'+code,{estado:s.dataset.set,valor:v===''?null:+v});await load();return}
+ const av=e.target.closest('[data-av]');if(av){await api('admin/avaliacao/'+av.dataset.av,av.dataset.del?{apagar:1}:{aprovada:+av.dataset.ap});await load();return}
+ if(e.target.closest('[data-savecfg]')){const b={};document.querySelectorAll('[data-inv]').forEach(i=>b['inv_'+i.dataset.inv]=i.value);document.querySelectorAll('[data-ical]').forEach(i=>b['ical_'+i.dataset.ical]=i.value.trim());await api('admin/config',b);await load();e.target.textContent='Guardado';return}
+});
+document.addEventListener('change',async e=>{const v=e.target.closest('[data-val]');if(v){await api('admin/reserva/'+v.dataset.val,{valor:v.value===''?0:+v.value});const r=DATA.reservas.find(x=>x.code===v.dataset.val);if(r)r.valor=+v.value||0}});
+if(PIN)load().catch(()=>login());else login();
+setInterval(()=>{if(PIN&&DATA&&document.visibilityState==='visible')load().catch(()=>{})},60000);
+}
+</script>
+</body>
+</html>
